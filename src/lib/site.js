@@ -9,12 +9,17 @@ export const SITE_URL = "https://helloalmaz.com";
 /** Stable @id for the Person node in site-wide JSON-LD, referenced by page graphs. */
 export const PERSON_ID = `${SITE_URL}/#person`;
 
-export const AUTHOR_NAME = "Almaz Bisenbaev";
+export const AUTHOR_NAME = "Almaz Bissenbayev";
 
-/** Latin and Cyrillic spellings of the same name, used for search discovery. */
+/**
+ * Latin and Cyrillic spellings of the same name. The first entry is the
+ * primary spelling and the only one shown in the UI; the rest appear only in
+ * metadata (titles, keywords, structured data) so searches for them still land
+ * here.
+ */
 export const AUTHOR_NAME_VARIANTS = [
-  "Almaz Bisenbaev",
   "Almaz Bissenbayev",
+  "Almaz Bisenbaev",
   "Алмаз Бисенбаев",
   "Алмаз Бисембаев",
 ];

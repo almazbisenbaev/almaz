@@ -31,7 +31,7 @@ const personJsonLd = {
   jobTitle: AUTHOR_JOB_TITLE,
   worksFor: { "@type": "Organization", name: "Freelance" },
   description:
-    "Professional Full-Stack Web Developer with expertise in WordPress, React, and modern web development.",
+    "Freelance full-stack web developer building websites, online stores and AI-powered web apps with WordPress, Next.js and Supabase.",
   knowsAbout: [
     "Web Development",
     "WordPress",

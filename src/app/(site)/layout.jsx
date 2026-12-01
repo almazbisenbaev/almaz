@@ -9,7 +9,7 @@ import {
 } from "@/lib/site";
 
 const DESCRIPTION =
-  "Freelance web developer specializing in React, WordPress, and WooCommerce. Building fast, scalable websites for startups and businesses";
+  "Freelance full-stack web developer. I build websites, online stores and AI-powered web apps with WordPress, Next.js and Supabase.";
 const SOCIAL_TITLE = `${AUTHOR_NAME} | Full-Stack Web Developer`;
 
 export const viewport = {
@@ -38,6 +38,7 @@ export const metadata = {
     'Web Developer',
     'WordPress Developer',
     'React Developer',
+    'Next.js Developer',
     'Node.js Developer',
     'Webflow Developer',
     'Framer Developer',

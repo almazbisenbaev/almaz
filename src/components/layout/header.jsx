@@ -9,7 +9,7 @@ import { PROFILES } from '@/lib/site';
 const NAV_ITEMS = [
   { href: '/', label: 'About' },
   { href: '/posts', label: 'Blog' },
-  { href: PROFILES.linkedin, label: 'Hire me', isExternal: true },
+  { href: PROFILES.telegram, label: 'Hire me', isExternal: true },
 ];
 
 const navLinkClassName = 'opacity-75 transition-opacity aria-[current=page]:opacity-100 hover:opacity-100 focus-visible:opacity-100';

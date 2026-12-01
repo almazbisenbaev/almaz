@@ -1,7 +1,7 @@
 .wall {
   --work-ink: #000;
   --work-muted: #686662;
-  --work-image-radius: 28px;
+  --work-image-radius: 20px;
   line-height: 1.5;
   display: grid;
   grid-template-columns: repeat(24, minmax(0, 1fr));
@@ -35,11 +35,7 @@
   display: block;
   width: 100%;
   height: auto;
-  transform-origin: 30% 35%;
-  transition: transform 480ms cubic-bezier(.2,.7,.2,1);
 }
-
-.cover[data-detail='true'] { transform: scale(1.12); }
 
 .layer, .recording, .still {
   position: absolute;
@@ -52,12 +48,12 @@
 
 .layer {
   opacity: 0;
-  transform: scale(1.025);
   pointer-events: none;
-  transition: opacity 260ms ease, transform 380ms cubic-bezier(.2,.7,.2,1);
 }
 
-.layer[data-active='true'][data-ready='true'] { opacity: 1; transform: scale(1); }
+/* Hover swap: the second view replaces the cover instantly, as soon as it
+   has a frame to show. No fade, morph or zoom. */
+.layer[data-active='true'][data-ready='true'] { opacity: 1; }
 
 .caption { padding: clamp(18px, 2vw, 28px) 0 0; }
 .link {
@@ -112,7 +108,7 @@
 .stage:focus-visible, .link:focus-visible { outline: 2px solid var(--work-ink) !important; outline-offset: 4px; }
 
 @media (max-width: 767px) {
-  .wall { --work-image-radius: 20px; grid-template-columns: minmax(0, 1fr); row-gap: 80px; }
+  .wall { --work-image-radius: 14px; grid-template-columns: minmax(0, 1fr); row-gap: 80px; }
   .wall .tile { grid-column: 1; margin-top: 0; }
   .caption { padding: 18px 0 0; }
 }

@@ -13,9 +13,14 @@
  *   client      Agency the work was delivered through; absent for direct
  *               clients, and the attribution line is then omitted.
  *   clientUrl   The agency's site.
+ *   own         True for my own products rather than client work; the credit
+ *               line then reads "Own product", and the entry is left out of
+ *               the WordPress landing page.
  *   skills      Tags listed beside the description.
  *   homepage    Include in the curated set on the home and WordPress pages.
  *   spotlight   A single cover image, color, label, and short line for Spotlight.
+ *               `hoverPreview: false` keeps the home page cover still on hover
+ *               instead of swapping to the first gallery item.
  *   media       Screenshots and screen recordings for the gallery. `width`
  *               and `height` are the file's real pixel dimensions — they size
  *               the slide and reserve its box, so they must stay accurate.
@@ -41,6 +46,23 @@ export const works = [
       { src: "/images/portfolio/funky-ramen-2.jpg", width: 960, height: 540, alt: "Funky Ramen menu section listing dishes with prices" },
       { src: "/images/portfolio/funky-ramen-3.jpg", width: 960, height: 540, alt: "Funky Ramen about section describing the café" },
       { src: "/images/portfolio/funky-ramen-4.jpg", width: 258, height: 540, alt: "Funky Ramen website shown on a mobile screen" },
+    ],
+  },
+  {
+    name: "Polyglossa",
+    title: "polyglossa-beta.vercel.app",
+    url: "/polyglossa",
+    buttonText: "View Details",
+    year: "2026",
+    description: "A language practice app where learners chat with AI personas. Web and Android apps on one Next.js and Supabase backend.",
+    category: "Product design, Full-stack development",
+    own: true,
+    skills: ["Next.js", "Supabase", "AI"],
+    homepage: true,
+    spotlight: { hoverPreview: false, image: '/images/portfolio/polyglossa-cover.jpg', width: 1440, height: 810, tone: '#dfe3fb', label: 'AI product', note: 'Language practice with AI friends.' },
+    media: [
+      { src: "/images/portfolio/polyglossa-cover.jpg", width: 1440, height: 810, alt: "Polyglossa homepage with a live demo chat with an AI friend" },
+      { src: "/images/portfolio/polyglossa-features.jpg", width: 1440, height: 680, alt: "Polyglossa feature cards for choosing a topic, setting a level from A1 to C2, and finding friends" },
     ],
   },
   {
@@ -72,9 +94,25 @@ export const works = [
     clientUrl: "//mindlind.de",
     skills: ["WordPress", "Frontend"],
     homepage: true,
-    spotlight: { image: '/images/portfolio/factory-sl-cover.jpg', width: 1440, height: 816, tone: '#cbd2da', label: 'Automotive', note: 'Precision, down to the last detail.' },
+    spotlight: { hoverPreview: false, image: '/images/portfolio/factory-sl-cover.jpg', width: 1440, height: 816, tone: '#cbd2da', label: 'Automotive', note: 'Precision, down to the last detail.' },
     media: [
       { src: "/portfolio/factorysl-1.mp4", width: 2880, height: 1632, type: "video", alt: "Screen recording of the Factory SL site showing its vehicle detailing and tuning services" },
+    ],
+  },
+  {
+    name: "Planets and Stars",
+    title: "planets-and-stars.vercel.app",
+    url: "https://planets-and-stars.vercel.app/",
+    buttonText: "Visit Website",
+    year: "2026",
+    description: "Compare the sizes of planets, moons, stars, and black holes in interactive 3D.",
+    category: "Design, Frontend Development",
+    own: true,
+    skills: ["Next.js", "Three.js"],
+    homepage: true,
+    spotlight: { image: '/images/portfolio/planets-and-stars-cover.jpg', width: 1440, height: 810, tone: '#1b1f1c', label: 'Interactive 3D', note: 'The solar system, to scale.' },
+    media: [
+      { src: "/images/portfolio/planets-and-stars-cover.jpg", width: 1440, height: 810, alt: "Planets and Stars comparing Earth, Jupiter and Saturn side by side in 3D" },
     ],
   },
   {
@@ -115,7 +153,7 @@ export const works = [
     clientUrl: "//mindlind.de",
     skills: ["WooCommerce", "UX Design"],
     homepage: true,
-    spotlight: { image: '/portfolio/mua-1.jpg', width: 1560, height: 800, tone: '#e7c8c0', label: 'Beauty & education', note: 'A considered space for beauty.' },
+    spotlight: { hoverPreview: false, image: '/portfolio/mua-1.jpg', width: 1560, height: 800, tone: '#e7c8c0', label: 'Beauty & education', note: 'A considered space for beauty.' },
     media: [
       { src: "/portfolio/mua-1.jpg", width: 1560, height: 800, alt: "Muafaktur storefront homepage with its beauty product range" },
       { src: "/portfolio/mua-1-1.jpg", width: 828, height: 1792, alt: "Muafaktur homepage shown on a mobile screen" },
@@ -145,16 +183,27 @@ export const works = [
 /** The curated subset shown on the home page and the WordPress landing page. */
 export const homepageWorks = works.filter((work) => work.homepage);
 
-export const portfolioProjects = homepageWorks.filter((work) => work.spotlight).map((work) => ({
+/** Client WordPress work only, for the WordPress landing page. */
+export const wordpressWorks = homepageWorks.filter((work) => !work.own);
+
+/** Home page covers: client work first, then my own products. */
+const clientFirst = [
+  ...homepageWorks.filter((work) => !work.own),
+  ...homepageWorks.filter((work) => work.own),
+];
+
+export const portfolioProjects = clientFirst.filter((work) => work.spotlight).map((work) => ({
   name: work.name,
   url: work.url,
   buttonText: work.buttonText,
   year: work.year,
   client: work.client,
   clientUrl: work.clientUrl,
+  own: work.own,
   skills: work.skills,
   media: work.media,
   image: work.spotlight.image,
+  hoverPreview: work.spotlight.hoverPreview,
   width: work.spotlight.width,
   height: work.spotlight.height,
 }));

@@ -31,6 +31,12 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/polyglossa`,
+      lastModified: buildDate,
+      changeFrequency: 'yearly',
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/silverskin`,
       lastModified: buildDate,
       changeFrequency: 'yearly',

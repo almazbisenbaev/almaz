@@ -423,6 +423,35 @@ a {
   position: relative;
 }
 
+/* One-line offer and the primary actions under the greeting. */
+.intro-pitch {
+  margin-top: 44px;
+  max-width: 620px;
+}
+
+.intro-lead {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #44403c;
+  text-wrap: pretty;
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+@media (max-width: 575px) {
+  .intro-pitch { margin-top: 28px; }
+  .intro-lead { font-size: 18px; }
+  .intro-actions { margin-top: 22px; }
+  .intro-actions .button { padding-inline: 24px; }
+}
+
 /* The badge is positioned in percentages of this wrapper, so the wrapper box
    must equal the photo exactly -- otherwise the percentages measure the wrong
    thing. Two ways it can drift, both handled here:

@@ -15,8 +15,8 @@ export const metadata = {
     url: `${SITE_URL}/posts`,
     title: TITLE,
     description: DESCRIPTION,
-    siteName: 'Almaz Bisenbaev',
-    images: [{ ...OPEN_GRAPH_IMAGE, alt: 'Almaz Bisenbaev - Blog' }],
+    siteName: 'Almaz Bissenbayev',
+    images: [{ ...OPEN_GRAPH_IMAGE, alt: 'Almaz Bissenbayev - Blog' }],
   },
   twitter: {
     card: 'summary_large_image',

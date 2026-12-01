@@ -20,7 +20,7 @@ export const metadata = {
     description,
     url: "/silverskin",
     type: "website",
-    images: [{ ...OPEN_GRAPH_IMAGE, alt: "Almaz Bisenbaev — Web Developer" }],
+    images: [{ ...OPEN_GRAPH_IMAGE, alt: "Almaz Bissenbayev — Web Developer" }],
   },
   twitter: { card: "summary_large_image", title, description, images: [TWITTER_IMAGE] },
 };

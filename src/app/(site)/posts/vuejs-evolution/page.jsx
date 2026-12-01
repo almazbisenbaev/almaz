@@ -18,7 +18,7 @@ export const metadata = {
     url: `${SITE_URL}${postPath(post)}`,
     title: post.title,
     description: post.description,
-    siteName: 'Almaz Bisenbaev',
+    siteName: 'Almaz Bissenbayev',
     // Open Graph expects a timestamp; the posts data stores the day.
     publishedTime: `${post.publishedAt}T00:00:00Z`,
     images: [

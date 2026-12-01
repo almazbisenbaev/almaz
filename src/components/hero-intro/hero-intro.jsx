@@ -4,7 +4,10 @@ import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 
+import Button from '@/components/button/button';
+import ArrowUpRight from '@/components/icons/arrow-up-right';
 import useScrollSkew from '@/hooks/use-scroll-skew';
+import { PROFILES } from '@/lib/site';
 
 const RotatingSphere = dynamic(
   () => import('@/components/rotating-sphere/rotating-sphere'),
@@ -163,7 +166,7 @@ export default function HeroIntro() {
                 width={150}
                 height={150}
                 sizes="(max-width: 767px) 120px, (max-width: 1199px) 125px, 146px"
-                alt="Almaz Bisenbaev"
+                alt="Almaz Bissenbayev"
                 loading="eager"
                 fetchPriority="high"
                 onLoad={updateSphereBounds}
@@ -206,6 +209,19 @@ export default function HeroIntro() {
             </div>
             <span> a&nbsp;Full-Stack Web Developer</span>
           </h1>
+          <div className="intro-pitch">
+            <p className="intro-lead">
+              I build websites, online stores and AI-powered web apps with
+              WordPress, Next.js and Supabase.
+            </p>
+            <div className="intro-actions">
+              <Button href={PROFILES.telegram} variant="black">
+                <span>Work with me</span>
+                <ArrowUpRight className="h-[0.7em]" />
+              </Button>
+              <Button href="#portfolio" variant="secondary">See my work</Button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -4,7 +4,7 @@ import { ExternalLink } from "lucide-react";
 import ReviewsSection from "@/components/reviews-section/reviews-section";
 import PortfolioSpotlight from "@/components/portfolio-spotlight/portfolio-spotlight";
 import Button from "@/components/button/button";
-import { homepageWorks } from "@/data/works";
+import { wordpressWorks } from "@/data/works";
 import { AUTHOR_JOB_TITLE, AUTHOR_NAME, PROFILES, SITE_URL } from "@/lib/site";
 
 const PATH = "/wordpress-developer";
@@ -27,7 +27,7 @@ export const metadata = {
     "Hire WordPress Developer",
   ],
   openGraph: {
-    title: "Freelance WordPress & WooCommerce Developer | Almaz Bisenbaev",
+    title: "Freelance WordPress & WooCommerce Developer | Almaz Bissenbayev",
     description:
       "Freelance WordPress developer building fast, custom WordPress and WooCommerce websites for businesses.",
     url: PAGE_URL,
@@ -266,12 +266,12 @@ export default function WordPressDeveloperPage() {
                   src="/me.jpg"
                   width={48}
                   height={48}
-                  alt="Almaz Bisenbaev"
+                  alt="Almaz Bissenbayev"
                   loading="eager"
                   className="rounded-full h-12 w-12 object-cover"
                 />
                 <div className="leading-tight">
-                  <div className="font-semibold">Almaz Bisenbaev</div>
+                  <div className="font-semibold">Almaz Bissenbayev</div>
                   <div className="flex items-center gap-1.5 text-sm text-neutral-500">
                     <span className="inline-block h-2 w-2 rounded-full bg-green-500" />
                     Available for freelance work
@@ -420,7 +420,7 @@ export default function WordPressDeveloperPage() {
         id="work"
         title="Recent WordPress projects"
         description="WordPress and WooCommerce work for cafés, retailers and service businesses. Several projects were delivered with Mindlind; others were direct client engagements. Explore the designs, store interfaces and content layouts below."
-        items={homepageWorks}
+        items={wordpressWorks}
       />
 
       <ReviewsSection />
@@ -498,7 +498,7 @@ export default function WordPressDeveloperPage() {
               <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5] w-full rounded-2xl md:rounded-3xl overflow-hidden bg-neutral-900">
                 <Image
                   src="/images/cta.jpg"
-                  alt="Almaz Bisenbaev - WordPress Developer Setup"
+                  alt="Almaz Bissenbayev - WordPress Developer Setup"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 40vw"

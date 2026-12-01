@@ -25,7 +25,6 @@ export default function SideProjects() {
       </header>
       <MobileProjectCarousel>
         {projects.map(project => <Card key={project.id} project={project} />)}
-        <article className={`${s.card} ${s.comingSoon}`}><h3>coming soon</h3></article>
       </MobileProjectCarousel>
     </div>
   </section>;

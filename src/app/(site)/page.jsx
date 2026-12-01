@@ -64,21 +64,28 @@ export default function Home() {
         <CoverWall projects={portfolioProjects} />
       </section>
 
-      <section aria-labelledby="wordpress-cta-title" className="flex min-h-96 items-center bg-white py-20 lg:min-h-[30rem] lg:py-28">
+      <ReviewsSection featured />
+
+      <section aria-labelledby="cta-title" className="flex min-h-96 items-center bg-white py-20 lg:min-h-[30rem] lg:py-28">
         <div className="site-container flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
           <div className="max-w-2xl">
-            <h2 id="wordpress-cta-title" className="max-w-xl text-3xl font-bold leading-[1.08] tracking-title sm:text-4xl xl:text-5xl">
+            <h2 id="cta-title" className="max-w-xl text-3xl font-bold leading-[1.08] tracking-title sm:text-4xl xl:text-5xl">
               Let’s build your next website.
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-600">
-              A new WordPress site, a WooCommerce store, or a better version of
-              what you have. I can help.
+              A business website, an online store, or a web app with AI
+              built in. Tell me what you need and I’ll suggest a way to build it.
             </p>
           </div>
-          <Button href={PROFILES.linkedin} variant="black" className="shrink-0 whitespace-nowrap max-sm:w-full max-sm:px-4!">
-            <span>Work with me</span>
-            <ArrowUpRight aria-hidden="true" size={20} className="shrink-0" />
-          </Button>
+          <div className="flex shrink-0 flex-col items-stretch gap-3 max-sm:w-full">
+            <Button href={PROFILES.telegram} variant="black" className="whitespace-nowrap max-sm:w-full max-sm:px-4!">
+              <span>Message me on Telegram</span>
+              <ArrowUpRight aria-hidden="true" size={20} className="shrink-0" />
+            </Button>
+            <Button href={PROFILES.upwork} variant="secondary" className="whitespace-nowrap max-sm:w-full max-sm:px-4!">
+              Hire me on Upwork
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -147,7 +154,6 @@ export default function Home() {
       </div>
       */}
 
-      <ReviewsSection marquee />
     </div>
   );
 }

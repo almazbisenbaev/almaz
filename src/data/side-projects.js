@@ -1,6 +1,7 @@
 import { PROFILES } from '@/lib/site';
 
-// Add future personal projects here. The homepage and preview share this collection, in display order.
+// Add future personal projects here. Polyglossa and Planets and Stars now live
+// in the portfolio (`data/works.js`). The homepage and preview share this collection, in display order.
 export const projects = [
   {
     id: 'youtube',
@@ -25,32 +26,6 @@ export const projects = [
     accent: '#ec674b',
     link: 'https://www.figma.com/community/file/1452663046127877131/glowy-icons-v1-0',
     cta: 'View on Figma',
-  },
-  {
-    id: 'polyglossa',
-    title: 'Polyglossa',
-    shortTitle: 'Polyglossa',
-    category: 'Language learning · Beta',
-    description: 'Practice a language through conversations with AI friends.',
-    image: '/images/project-polyglossa.jpg',
-    alt: 'Polyglossa app showing a list of AI friends and a language practice conversation',
-    color: '#eceaff',
-    accent: '#6d5bf0',
-    link: 'https://polyglossa-beta.vercel.app',
-    cta: 'Visit Website',
-  },
-  {
-    id: 'planets-and-stars',
-    title: 'Planets and Stars',
-    shortTitle: 'Planets and Stars',
-    category: 'Interactive astronomy',
-    description: 'Compare the sizes of planets, moons, stars, and black holes in interactive 3D.',
-    image: '/images/project-planets-and-stars-illustration-v3.webp',
-    alt: 'Realistic editorial illustration of Saturn, Jupiter, and Earth on white',
-    color: '#fff',
-    accent: '#b6d58d',
-    link: 'https://planets-and-stars.vercel.app/',
-    cta: 'Visit Website',
   },
 ];
 

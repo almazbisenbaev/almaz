@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Separator } from "@/components/ui/separator";
 import ArrowUpRight from "@/components/icons/arrow-up-right";
 import { PROFILES } from "@/lib/site";
@@ -48,6 +50,12 @@ export default function Footer() {
             </a>
           </div>
         </div>
+
+        <nav aria-label="Services" className="mt-16 text-xs opacity-60">
+          <Link href="/wordpress-developer" className="hover:underline">
+            WordPress &amp; WooCommerce development
+          </Link>
+        </nav>
 
       </div>
     </footer>

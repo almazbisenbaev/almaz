@@ -32,7 +32,33 @@ export const ReviewCard = ({ quote, topic, marquee = false, linkTabIndex, ...res
   </figure>
 );
 
-export default function ReviewsSection({ marquee = false }) {
+/** Three chosen quotes; the rest stay one click away. */
+function FeaturedReviews() {
+  return (
+    <section className="section" aria-labelledby="reviews-title">
+      <div className="site-container">
+
+        <div className="block-header reviews-header">
+          <h2 id="reviews-title" className="block-header-title">What people say</h2>
+          <a className="reviews-source-link" href={PROFILES.upwork} target="_blank" rel="noopener noreferrer">
+            All reviews <ArrowUpRight />
+          </a>
+        </div>
+
+        <div className="grid items-start gap-6 lg:grid-cols-3">
+          {reviews.filter((review) => review.featured).map((review) => (
+            <ReviewCard key={review.id} quote={review.quote} topic={review.context} />
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
+export default function ReviewsSection({ marquee = false, featured = false }) {
+  if (featured) return <FeaturedReviews />;
+
   if (marquee) {
     return (
       <ReviewsMarquee sourceUrl={PROFILES.upwork}>

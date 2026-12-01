@@ -17,8 +17,6 @@
 .art > img { object-fit: contain; padding: 22px; }
 .cardCopy { padding: 40px; display: flex; flex-direction: column; flex: 0 0 auto; align-items: start; margin-top: auto; }
 .card h3 { font-size: clamp(22px, 2.3vw, 32px); font-weight: 650; line-height: 1.1; margin-block: 9px 13px; }
-.comingSoon { grid-column: 1 / -1; min-height: 280px; display: grid; place-items: center; padding: 32px; color: #77716a; }
-.card.comingSoon h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: 0; }
 .description { max-width: 390px; color: #77716a; font-size: 13px; line-height: 1.65; }
 .projectButton { margin-top: 20px; max-width: 100%; }
 .videoArt { display: grid; place-items: center; position: relative; }

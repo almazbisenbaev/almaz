@@ -13,7 +13,7 @@ import "./landing.css";
 
 export const metadata = {
   title: "WordPress & WooCommerce Developer | Fix, Improve, Build",
-  description: "I fix, improve, and build WordPress websites. WooCommerce, custom features, performance improvements, and ongoing development with Almaz Bisenbaev.",
+  description: "I fix, improve, and build WordPress websites. WooCommerce, custom features, performance improvements, and ongoing development with Almaz Bissenbayev.",
   alternates: { canonical: "/wordpress-landing-concept" },
   robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
 };
@@ -141,7 +141,7 @@ export default function WordPressLandingConceptPage() {
         </section>
 
         <section className="wp-about wp-section" aria-labelledby="wp-about-title">
-          <div className="wp-about-photo" data-reveal><Image src="/me.jpg" alt="Almaz Bisenbaev" width={600} height={600} sizes="(max-width: 767px) 80vw, 380px" /><span>Almaz / your developer</span></div>
+          <div className="wp-about-photo" data-reveal><Image src="/me.jpg" alt="Almaz Bissenbayev" width={600} height={600} sizes="(max-width: 767px) 80vw, 380px" /><span>Almaz / your developer</span></div>
           <div className="wp-about-copy" data-reveal>
             <Label>Why work with me</Label>
             <h2 id="wp-about-title">Hi, I'm Almaz. <br />You'll work <br /><span className="wp-blue">directly with me.</span></h2>
