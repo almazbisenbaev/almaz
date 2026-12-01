@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, House } from "lucide-react";
+import { ArrowRight, ArrowUpRight, House } from "lucide-react";
 
 import { findWork } from "@/data/works";
 import { OPEN_GRAPH_IMAGE, PROFILES, TWITTER_IMAGE } from "@/lib/site";
@@ -163,6 +163,12 @@ export default function PageSilverskin() {
           <a href={liveUrl} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
             Visit the live website <ArrowUpRight size={17} aria-hidden="true" />
           </a>
+          <Link href="/wordpress-developer" className={styles.textLink}>
+            WordPress &amp; WooCommerce development services <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+          <Link href="/polyglossa" className={styles.textLink}>
+            Next case study: Polyglossa <ArrowRight size={17} aria-hidden="true" />
+          </Link>
         </div>
         <div className={styles.contact}>
           <p>Have a project in mind?</p>

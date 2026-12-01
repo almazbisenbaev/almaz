@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import PostBreadcrumbs from '@/components/post-breadcrumbs/post-breadcrumbs';
+import RelatedPosts from '@/components/related-posts/related-posts';
 import BlogJsonLd from '@/components/seo/blog-json-ld';
 import CodeBlock from '@/components/code-block/code-block';
 import { findPost, postDate, postPath } from '@/data/posts';
@@ -208,6 +209,7 @@ export default function PostVuejsEvolution() {
           </div>
         </div>
       </div>
+      <RelatedPosts current={post.slug} />
     </article>
   );
 }

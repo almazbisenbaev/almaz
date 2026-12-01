@@ -279,8 +279,8 @@ export default function WordPressDeveloperPage() {
                 </div>
               </div>
 
-              <h1 className="text-[clamp(2rem,11vw,3rem)] sm:text-7xl md:text-7xl font-extrabold tracking-title leading-[0.98]">
-                Freelance <span className="text-[#30f]">WordPress</span> <br /> &amp; WooCommerce developer
+              <h1 className="text-[clamp(2rem,11vw,3rem)] sm:text-7xl md:text-7xl font-extrabold tracking-title leading-[0.98] xl:pr-20">
+                Freelance <span className="text-[#DC143C]">WordPress</span> <br /> &amp; WooCommerce developer
               </h1>
 
               <p className="mt-8 text-lg md:text-2xl text-neutral-600 leading-snug max-w-2xl">
@@ -468,7 +468,7 @@ export default function WordPressDeveloperPage() {
 
 
       <div className="site-container py-16 md:py-24">
-        <div className="relative overflow-hidden rounded-[32px] md:rounded-[40px] bg-black text-white border border-white/10 p-8 sm:p-12 lg:p-20">
+        <div className="bg-[#0A0A0A] relative overflow-hidden rounded-[32px] md:rounded-[40px] text-white border border-white/10 p-8 sm:p-12 lg:p-20">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
             <div className="lg:col-span-7 flex flex-col justify-center">
 
@@ -497,10 +497,10 @@ export default function WordPressDeveloperPage() {
             <div className="lg:col-span-5 relative group">
               <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5] w-full rounded-2xl md:rounded-3xl overflow-hidden bg-neutral-900">
                 <Image
-                  src="/images/cta.jpg"
-                  alt="Almaz Bissenbayev - WordPress Developer Setup"
+                  src="/images/me-2.jpg"
+                  alt="Almaz Bissenbayev - WordPress Developer"
                   fill
-                  className="object-cover"
+                  className="object-cover object-top"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />

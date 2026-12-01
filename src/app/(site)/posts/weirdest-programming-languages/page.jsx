@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import PostBreadcrumbs from '@/components/post-breadcrumbs/post-breadcrumbs';
+import RelatedPosts from '@/components/related-posts/related-posts';
 import BlogJsonLd from '@/components/seo/blog-json-ld';
 import { findPost, postDate, postPath } from '@/data/posts';
 import { AUTHOR_NAME, SITE_URL, TWITTER_HANDLE } from '@/lib/site';
@@ -164,6 +165,7 @@ export default function PostWeirdestProgrammingLanguages() {
           </div>
         </div>
       </div>
+      <RelatedPosts current={post.slug} />
     </article>
   );
 }

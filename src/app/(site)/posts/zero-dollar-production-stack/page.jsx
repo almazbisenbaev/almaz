@@ -1,6 +1,8 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 import PostBreadcrumbs from '@/components/post-breadcrumbs/post-breadcrumbs';
+import RelatedPosts from '@/components/related-posts/related-posts';
 import BlogJsonLd from '@/components/seo/blog-json-ld';
 import { findPost, postDate, postPath } from '@/data/posts';
 import { AUTHOR_NAME, SITE_URL, TWITTER_HANDLE } from '@/lib/site';
@@ -115,7 +117,7 @@ export default function PostZeroDollarProductionStack() {
 
           <p>Firebase fits this example. Change the app and I'd happily change the backend, with Cloudflare still serving the static frontend.</p>
 
-          <p>Supabase is a sensible choice when the data needs joins or the app needs a small upload feature. It brings Postgres, auth, and file storage together, and its <a href="https://supabase.com/pricing">Free plan</a> includes a 500 MB database and 1 GB of file storage. I'd use the storage that's already there before adding R2. Read the <a href="https://supabase.com/docs/guides/deployment/going-into-prod">production checklist</a> for inactivity pausing and recovery, check the transfer allowance, and remember that public email flows need <a href="https://supabase.com/docs/guides/auth/auth-smtp">custom SMTP</a>. Social login lets a limited first version skip that email setup.</p>
+          <p>Supabase is a sensible choice when the data needs joins or the app needs a small upload feature. It brings Postgres, auth, and file storage together, and its <a href="https://supabase.com/pricing">Free plan</a> includes a 500 MB database and 1 GB of file storage. It’s also what I used for <Link href="/polyglossa">Polyglossa</Link>, my language practice app, where the database, sign-in, and realtime messages all run on Supabase. I'd use the storage that's already there before adding R2. Read the <a href="https://supabase.com/docs/guides/deployment/going-into-prod">production checklist</a> for inactivity pausing and recovery, check the transfer allowance, and remember that public email flows need <a href="https://supabase.com/docs/guides/auth/auth-smtp">custom SMTP</a>. Social login lets a limited first version skip that email setup.</p>
 
           <p>Neon is worth a look too, with Postgres that can scale to zero. Its <a href="https://neon.com/docs/introduction/plans">free plan</a> includes 1 GB of Postgres storage and 100 CU-hours per project each month. I'd keep an eye on both compute and transfer usage. It also offers <a href="https://neon.com/docs/auth/about">managed Better Auth</a>, currently in AWS regions. If you remember it as just a database, that picture needs updating. I'd compare it with Supabase for a SQL-based app.</p>
 
@@ -144,6 +146,7 @@ export default function PostZeroDollarProductionStack() {
           <p>I like a free stack. I'd also like to be free from maintaining things the app never needed.</p>
         </div>
       </div>
+      <RelatedPosts current={post.slug} />
     </article>
   );
 }

@@ -9,8 +9,10 @@ import { postDate, postPath } from '@/data/posts';
  *
  * @param {Object} props
  * @param {Object} props.post - An entry from `@/data/posts`.
+ * @param {'h2' | 'h3'} [props.headingLevel='h2'] - h3 when the card sits under
+ *   another section heading, such as the related posts at the end of an article.
  */
-export default function BlogThumbnail({ post }) {
+export default function BlogThumbnail({ post, headingLevel: Heading = 'h2' }) {
   const isExternal = Boolean(post.href);
   const Wrapper = isExternal ? 'a' : Link;
   const wrapperProps = isExternal
@@ -36,7 +38,7 @@ export default function BlogThumbnail({ post }) {
       </div>
 
       <div className="blog-thumb-content">
-        <h2 className="blog-thumb-title">{heading}</h2>
+        <Heading className="blog-thumb-title">{heading}</Heading>
       </div>
 
     </Wrapper>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, House } from "lucide-react";
+import { ArrowRight, ArrowUpRight, House } from "lucide-react";
 
 import { findWork } from "@/data/works";
 import { AUTHOR_NAME, OPEN_GRAPH_IMAGE, PROFILES, TWITTER_IMAGE } from "@/lib/site";
@@ -140,6 +140,12 @@ export default function PagePolyglossa() {
           <a href={liveUrl} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
             Visit the live website <ArrowUpRight size={17} aria-hidden="true" />
           </a>
+          <Link href="/posts/zero-dollar-production-stack" className={styles.textLink}>
+            Related post: A $0 stack for a small web app <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+          <Link href="/silverskin" className={styles.textLink}>
+            Next case study: Silverskin Coffee <ArrowRight size={17} aria-hidden="true" />
+          </Link>
         </div>
         <div className={styles.contact}>
           <p>Have a project in mind?</p>

@@ -51,7 +51,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Services" className="mt-16 text-xs opacity-60">
+        <nav aria-label="Services" className="mt-24 sm:mt-32 text-xs opacity-60">
           <Link href="/wordpress-developer" className="hover:underline">
             WordPress &amp; WooCommerce development
           </Link>
