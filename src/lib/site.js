@@ -30,6 +30,9 @@ export const TWITTER_HANDLE = "@almazbisenbaev";
 
 export const PROFILES = {
   telegram: "https://t.me/almazbisenbaev",
+  // WhatsApp username link (not a phone number). Username links are still
+  // rolling out; swap for wa.me/<number> if it fails to open a chat.
+  whatsapp: "https://wa.me/almazbisenbaev",
   threads: "https://www.threads.com/@almazbisenbaev",
   youtube: "https://www.youtube.com/@webdevandstuff",
   twitter: "https://twitter.com/almazbisenbaev",

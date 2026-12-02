@@ -314,8 +314,8 @@ export default function KazakhstanPage() {
             Напишите, чем занимается ваш бизнес и какой сайт вам нужен.
             Если сайт уже есть — отправьте ссылку и расскажите, что хотите улучшить.
           </p>
-          <Button href={TELEGRAM_URL} variant="white" className="w-full min-h-13 !px-4 sm:w-auto sm:!px-8">
-            Написать в Telegram <ArrowUpRight size={18} aria-hidden="true" />
+          <Button href={TELEGRAM_URL} variant="telegram" className="w-full min-h-13 !px-4 sm:w-auto sm:!px-8">
+            Telegram <ArrowUpRight size={18} aria-hidden="true" />
           </Button>
         </div>
       </section>

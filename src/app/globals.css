@@ -1127,6 +1127,13 @@ a {
 .button-outline-white { color: #fff; background: transparent; border-color: rgba(255, 255, 255, 0.4); }
 .button-outline-white:hover, .button-outline-white:focus { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.7); }
 
+/* Messenger brand colours, for buttons that name the messenger in their label. */
+.button-telegram { background: #2aabee; color: #fff; }
+.button-telegram:hover, .button-telegram:focus { background: #229ed9; }
+
+.button-whatsapp { background: #25d366; color: #fff; }
+.button-whatsapp:hover, .button-whatsapp:focus { background: #1ebe5a; }
+
 
 /* ── tech-marquee ──────────────────────────────────────────── */
 .tech-marquee-wrapper {

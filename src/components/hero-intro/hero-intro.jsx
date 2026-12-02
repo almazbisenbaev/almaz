@@ -211,8 +211,8 @@ export default function HeroIntro() {
           </h1>
           <div className="intro-pitch">
             <p className="intro-lead">
-              I build websites, online stores and AI-powered web apps with
-              WordPress, Next.js and Supabase.
+              From WordPress and WooCommerce to Next.js apps with AI built
+              in. 6+ years, 30+ sites shipped, 5.0 on Upwork.
             </p>
             <div className="intro-actions">
               <Button href={PROFILES.telegram} variant="black">

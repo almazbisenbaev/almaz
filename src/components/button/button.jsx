@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
  * `.button-<variant>`.
  *
  * @param {Object} props
- * @param {'primary' | 'secondary' | 'black' | 'white' | 'outline-white'} [props.variant='secondary']
+ * @param {'primary' | 'secondary' | 'black' | 'white' | 'outline-white' | 'telegram' | 'whatsapp'} [props.variant='secondary']
  * @param {string} [props.href] - Omit for a real button.
  * @param {boolean} [props.external] - Forces a new tab for hrefs that are not
  *   recognisably absolute, such as a link to a subdomain.

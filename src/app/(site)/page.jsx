@@ -64,7 +64,7 @@ export default function Home() {
         <CoverWall projects={portfolioProjects} />
       </section>
 
-      <ReviewsSection featured />
+      <ReviewsSection marquee />
 
       <section aria-labelledby="cta-title" className="flex min-h-96 items-center bg-white py-20 lg:min-h-[30rem] lg:py-28">
         <div className="site-container flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
@@ -78,9 +78,12 @@ export default function Home() {
             </p>
           </div>
           <div className="flex shrink-0 flex-col items-stretch gap-3 max-sm:w-full">
-            <Button href={PROFILES.telegram} variant="black" className="whitespace-nowrap max-sm:w-full max-sm:px-4!">
-              <span>Message me on Telegram</span>
+            <Button href={PROFILES.telegram} variant="telegram" className="whitespace-nowrap max-sm:w-full max-sm:px-4!">
+              <span>Telegram</span>
               <ArrowUpRight aria-hidden="true" size={20} className="shrink-0" />
+            </Button>
+            <Button href={PROFILES.whatsapp} variant="whatsapp" className="whitespace-nowrap max-sm:w-full max-sm:px-4!">
+              WhatsApp
             </Button>
             <Button href={PROFILES.upwork} variant="secondary" className="whitespace-nowrap max-sm:w-full max-sm:px-4!">
               Hire me on Upwork

@@ -480,8 +480,16 @@ export default function WordPressDeveloperPage() {
                 practical next step.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Button href={PROFILES.telegram} variant="white" className="h-12 px-6">
-                  Message me on Telegram
+                <Button href={PROFILES.telegram} variant="telegram" className="h-12 px-6">
+                  Telegram
+                  <ExternalLink size={18} />
+                </Button>
+                <Button
+                  href={PROFILES.whatsapp}
+                  variant="whatsapp"
+                  className="h-12 px-6"
+                >
+                  WhatsApp
                   <ExternalLink size={18} />
                 </Button>
                 <Button
