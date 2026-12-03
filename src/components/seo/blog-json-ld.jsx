@@ -13,7 +13,7 @@ export default function BlogJsonLd({ post }) {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
-    image: absoluteUrl(post.thumbnail),
+    image: post.thumbnail ? absoluteUrl(post.thumbnail) : undefined,
     datePublished: post.publishedAt,
     author: { "@type": "Person", name: AUTHOR_NAME, url: SITE_URL },
     publisher: { "@type": "Person", name: AUTHOR_NAME },

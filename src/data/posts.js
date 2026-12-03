@@ -13,8 +13,21 @@
  *   thumbnail   Listing image and structured-data image, from `/public`.
  *   href        Absolute URL for posts published elsewhere; internal posts
  *               omit it and live at `/posts/<slug>`.
+ *   unlisted    True while a post is not ready to be announced: its page works
+ *               at its URL, but it is left out of the `/posts` listing, the
+ *               "More from the blog" block and the sitemap, and the page asks
+ *               search engines not to index it. Remove the flag to publish.
  */
-export const posts = [
+const allPosts = [
+  {
+    slug: "wordpress-vs-custom-website",
+    title: "WordPress or a Custom Build: Which Does Your Business Need?",
+    description:
+      "I build with both WordPress and Next.js. Here's how I decide which one a client's project needs, and what each choice costs after launch.",
+    publishedAt: "2026-12-03",
+    // thumbnail: "/blog/wordpress-vs-custom-website-cover.jpg", // add once the cover exists
+    unlisted: true,
+  },
   {
     slug: "weirdest-programming-languages",
     title: "Hello World Shouldn’t Be This Hard",
@@ -70,10 +83,14 @@ export const posts = [
   },
 ];
 
+/** Everything the listings may show: all posts except unlisted ones. */
+export const posts = allPosts.filter((post) => !post.unlisted);
+
 /** Posts hosted on this site, which is what the sitemap should list. */
 export const internalPosts = posts.filter((post) => !post.href);
 
-export const findPost = (slug) => posts.find((post) => post.slug === slug);
+/** Looks through every post, unlisted ones included, so their pages can render. */
+export const findPost = (slug) => allPosts.find((post) => post.slug === slug);
 
 /** Site-relative path of a post, whether it is hosted here or elsewhere. */
 export const postPath = (post) => post.href ?? `/posts/${post.slug}`;

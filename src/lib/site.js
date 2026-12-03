@@ -38,6 +38,7 @@ export const PROFILES = {
   twitter: "https://twitter.com/almazbisenbaev",
   linkedin: "https://linkedin.com/in/almazbisenbaev",
   upwork: "https://www.upwork.com/freelancers/~01fc6ec6fb228858ff",
+  freelancer: "https://www.freelancer.com/u/almazbisenbaev",
 };
 
 export const GOOGLE_ANALYTICS_ID = "G-10DVM02K4H";

@@ -164,8 +164,8 @@ const pricing = [
 
 // Existing profile figures; add project outcome metrics only with real evidence.
 const stats = [
-  { value: "6+", label: "Years with WordPress" },
-  { value: "30+", label: "Sites shipped" },
+  { value: "8+", label: "Years in web" },
+  { value: "100+", label: "Sites shipped" },
   { value: "5.0", label: "Upwork rating" },
 ];
 

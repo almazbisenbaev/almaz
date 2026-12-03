@@ -193,13 +193,7 @@ a {
   margin-bottom: 1.5rem;
 }
 
-/* Homepage reviews: a quiet, continuous ribbon with a native scroll fallback. */
-.reviews-section {
-  --review-gap: 20px;
-  --review-width: 420px;
-  --review-duration: 50s;
-}
-
+/* Header row of the featured-reviews layout: title left, source link right. */
 .reviews-header {
   display: flex;
   align-items: center;
@@ -222,136 +216,15 @@ a {
 .reviews-source-link svg { height: 10px; }
 .reviews-source-link:hover { color: #171717; }
 
-.reviews-source-link:focus-visible,
-.reviews-marquee:focus-visible {
+.reviews-source-link:focus-visible {
   outline: 2px solid #57534e;
   outline-offset: 5px;
 }
 
-.reviews-marquee {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #d5cfc8 transparent;
-  -webkit-overflow-scrolling: touch;
-  padding: 12px 20px 28px;
-}
-
-.reviews-marquee:focus-visible { outline-offset: -3px; }
-
-.reviews-marquee-track {
-  display: flex;
-  align-items: stretch;
-  width: max-content;
-}
-
-.reviews-marquee-group {
-  display: flex;
-  flex: none;
-  align-items: stretch;
-  gap: var(--review-gap);
-  padding-right: var(--review-gap);
-}
-
-.reviews-marquee-group[aria-hidden="true"] { display: none; }
-
-.review-card--marquee {
-  flex: 0 0 var(--review-width);
-  width: var(--review-width);
-  min-height: 320px;
-  margin: 0;
-  padding: 40px;
-  gap: 22px;
-  border: 1px solid #e9e5e0;
-  border-radius: 24px;
-  box-shadow: 0 4px 16px -8px rgb(53 42 28 / 10%);
-  transition: border-color 250ms ease, box-shadow 250ms ease;
-}
-
-.review-card--marquee:hover {
-  border-color: #cec7bd;
-  box-shadow: 0 10px 24px -14px rgb(53 42 28 / 20%);
-}
-
-.review-card--marquee .review-card-mark {
-  width: 24px;
-  height: 24px;
-  fill: #bab3aa;
-}
-
-.review-card--marquee .review-card-text {
-  font-size: 17px;
-  line-height: 1.65;
-  letter-spacing: -0.015em;
-  color: #363431;
-}
-
-/* Exactly two quote sizes: short quotes (up to 200 characters) and normal. */
-.review-card--marquee.review-card--short .review-card-text {
-  font-size: 26px;
-  line-height: 1.4;
-}
-
-.review-card--marquee .review-card-link {
-  font-size: 18px;
-}
-
-.review-card--marquee .review-card-footer {
-  margin-top: auto;
-  padding-top: 18px;
-  border-color: #eeebe7;
-  line-height: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .reviews-section[data-animated="true"] .reviews-marquee {
-    overflow: hidden;
-    padding-inline: 0;
-    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-  }
-
-  .reviews-section[data-animated="true"] .reviews-marquee-track {
-    animation: reviews-drift var(--review-duration) linear infinite;
-    will-change: transform;
-  }
-
-  .reviews-section[data-animated="true"] .reviews-marquee-group {
-    display: flex;
-    min-width: 100vw;
-    justify-content: space-around;
-  }
-
-  .reviews-section[data-visible="false"] .reviews-marquee-track,
-  .reviews-section[data-background="true"] .reviews-marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes reviews-drift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-
 @media (max-width: 767px) {
-  .reviews-section {
-    --review-gap: 14px;
-    --review-width: min(360px, calc(100vw - 56px));
-    --review-duration: 42s;
-  }
-
   .reviews-header { gap: 16px; margin-bottom: 20px; }
   .reviews-header .block-header-title { font-size: 18px; }
   .reviews-source-link { gap: 6px; font-size: 12px; }
-  .review-card--marquee { padding: 32px; min-height: 300px; }
-  .review-card--marquee .review-card-text { font-size: 16px; line-height: 1.65; }
-  .review-card--marquee.review-card--short .review-card-text { font-size: 24px; line-height: 1.4; }
-  /* Exactly two quote sizes: short quotes (up to 200 characters) and normal. */
-.review-card--marquee.review-card--short .review-card-text {
-  font-size: 26px;
-  line-height: 1.4;
-}
-
-.review-card--marquee .review-card-link { font-size: 17px; }
 }
 
 @media (max-width: 359px) {
@@ -360,7 +233,61 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reviews-section *, .reviews-section *::before { transition: none; }
+  .reviews-source-link { transition: none; }
+}
+
+/* Homepage reviews: cards pile up as you scroll (components/reviews-section/reviews-stack.jsx). */
+.reviews-stack { --stack-peek: 8px; }
+.reviews-stack-layout { display: grid; gap: 32px; }
+.reviews-stack-copy h2 { font-size: clamp(40px, 5.4vw, 76px); font-weight: 800; line-height: .98; letter-spacing: var(--title-tracking); }
+.reviews-stack-progress { display: none; }
+.reviews-stack-count { font-size: 15px; color: #6b6762; font-variant-numeric: tabular-nums; }
+.reviews-stack-count strong { font-size: 44px; font-weight: 800; letter-spacing: var(--title-tracking); color: #171717; }
+.reviews-stack-bar { height: 3px; max-width: 260px; margin-top: 14px; border-radius: 3px; background: #e6e0d8; overflow: hidden; }
+.reviews-stack-bar span { display: block; height: 100%; background: #171717; transform-origin: 0 50%; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.reviews-stack-cards { display: flex; flex-direction: column; gap: 24px; }
+.reviews-stack-card { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 20px 24px; padding: 32px; border: 1px solid #dcd5cb; border-radius: 28px; background: #fff; }
+.reviews-stack-number { padding-top: 5px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; opacity: .55; }
+.reviews-stack-card blockquote { font-size: 18px; line-height: 1.55; letter-spacing: -.015em; }
+.reviews-stack-card blockquote.is-short { font-size: clamp(24px, 2.4vw, 34px); font-weight: 650; line-height: 1.22; letter-spacing: -.04em; }
+.reviews-stack-card figcaption { grid-column: 2; }
+/* Phones: the number sits above the quote so the text gets the full width, and
+   everything tightens so the whole pile still fits on one screen. */
+@media (max-width: 767px) {
+  .reviews-stack-cards { gap: 16px; }
+  .reviews-stack-card { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; gap: 12px; padding: 22px 22px 20px; border-radius: 22px; }
+  .reviews-stack-number { padding-top: 0; }
+  .reviews-stack-card blockquote { font-size: 16px; line-height: 1.5; }
+  .reviews-stack-card blockquote.is-short { font-size: 21px; line-height: 1.25; }
+  .reviews-stack-card figcaption { grid-column: 1; }
+}
+@media (min-width: 768px) {
+  .reviews-stack { --stack-peek: 14px; }
+  .reviews-stack-layout { gap: 40px; }
+}
+/* Set by the script once it knows the whole pile fits on screen. Every card
+   sticks at the same `top` and is fanned out with a transform instead, so they
+   all share one release point and the finished pile leaves in one piece. (With
+   a different `top` per card, the last card let go first and slid up over the
+   others.) The padding makes room for the fan below the last card. Covered
+   cards shrink from their top edge and darken a little, one step per card. */
+.reviews-stack[data-stacking="true"] .reviews-stack-cards { padding-bottom: calc((var(--count) - 1) * var(--stack-peek)); }
+.reviews-stack[data-stacking="true"] .reviews-stack-card { position: sticky; top: var(--stack-top); min-height: var(--stack-height); transform: translateY(calc(var(--i) * var(--stack-peek))) scale(calc(1 - var(--depth, 0) * .028)); transform-origin: 50% 0; will-change: transform; }
+.reviews-stack[data-stacking="true"] .reviews-stack-card::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; background: #2a211a; opacity: calc(var(--depth, 0) * .04); pointer-events: none; }
+@media (min-width: 1024px) {
+  .reviews-stack-layout { grid-template-columns: 5fr 7fr; gap: 56px; }
+  .reviews-stack-copy { position: sticky; top: var(--stack-top, 40px); align-self: start; }
+  .reviews-stack-card { padding: 44px; }
+  .reviews-stack[data-stacking="true"] .reviews-stack-progress { display: block; margin-top: 40px; }
+}
+.reviews-stack-card { margin: 0; color: #171717; }
+.reviews-stack-card blockquote { margin: 0; text-wrap: pretty; }
+.reviews-stack-link { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; white-space: nowrap; opacity: .6; transition: opacity .2s; }
+.reviews-stack-link svg { height: 9px; }
+.reviews-stack-link:hover, .reviews-stack-link:focus-visible { opacity: 1; }
+.reviews-stack-link:focus-visible { border-radius: 8px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #171717; }
+@media (prefers-reduced-motion: reduce) {
+  .reviews-stack-bar span, .reviews-stack-link { transition: none; }
 }
 
 .section {
@@ -889,7 +816,9 @@ a {
 /* Clips the hero's skew transform, which would otherwise widen the page. */
 .home-page {
   position: relative;
-  overflow: hidden;
+  /* `clip`, not `hidden`: it trims overflow the same way but does not become a
+     scroll container, which would stop the reviews stack from sticking. */
+  overflow: clip;
 }
 
 .block-header {

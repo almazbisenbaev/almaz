@@ -1,10 +1,13 @@
 import ArrowUpRight from '@/components/icons/arrow-up-right';
 import { reviews } from '@/data/reviews';
 import { PROFILES } from '@/lib/site';
-import ReviewsMarquee from './reviews-marquee';
+import ReviewsStack from './reviews-stack';
 
-export const ReviewCard = ({ quote, topic, marquee = false, linkTabIndex, ...rest }) => (
-  <figure className={`review-card bg-white rounded-3xl${marquee ? ' review-card--marquee' : ''}${marquee && quote.trim().length <= 200 ? ' review-card--short' : ''}`} {...rest}>
+const UPWORK = { name: 'Upwork', url: PROFILES.upwork };
+
+/** `source` is `{ name, url }`: the platform the review was left on, and its link. */
+export const ReviewCard = ({ quote, topic, source = UPWORK, ...rest }) => (
+  <figure className="review-card bg-white rounded-3xl" {...rest}>
     <svg
       className="review-card-mark"
       xmlns="http://www.w3.org/2000/svg"
@@ -19,14 +22,13 @@ export const ReviewCard = ({ quote, topic, marquee = false, linkTabIndex, ...res
     <figcaption className="review-card-footer">
       {topic && <strong className="mb-3 block text-sm font-semibold">{topic}</strong>}
       <a
-        href={PROFILES.upwork}
+        href={source.url}
         target="_blank"
         rel="noopener noreferrer"
-        tabIndex={linkTabIndex}
         className="extlink review-card-link"
       >
         <ArrowUpRight />
-        View on Upwork
+        View on {source.name}
       </a>
     </figcaption>
   </figure>
@@ -47,7 +49,7 @@ function FeaturedReviews() {
 
         <div className="grid items-start gap-6 lg:grid-cols-3">
           {reviews.filter((review) => review.featured).map((review) => (
-            <ReviewCard key={review.id} quote={review.quote} topic={review.context} />
+            <ReviewCard key={review.id} quote={review.quote} topic={review.context} source={{ name: review.source.name, url: review.url }} />
           ))}
         </div>
 
@@ -56,26 +58,9 @@ function FeaturedReviews() {
   );
 }
 
-export default function ReviewsSection({ marquee = false, featured = false }) {
+export default function ReviewsSection({ featured = false, stack = false }) {
   if (featured) return <FeaturedReviews />;
-
-  if (marquee) {
-    return (
-      <ReviewsMarquee sourceUrl={PROFILES.upwork}>
-        {[false, true].map((isDuplicate) => (
-          <div
-            key={String(isDuplicate)}
-            className="reviews-marquee-group"
-            aria-hidden={isDuplicate || undefined}
-          >
-            {reviews.map((review) => (
-              <ReviewCard key={review.id} quote={review.quote} marquee linkTabIndex={isDuplicate ? -1 : undefined} />
-            ))}
-          </div>
-        ))}
-      </ReviewsMarquee>
-    );
-  }
+  if (stack) return <ReviewsStack reviews={reviews} />;
 
   return (
     <div className="section">
@@ -88,7 +73,7 @@ export default function ReviewsSection({ marquee = false, featured = false }) {
         {/* CSS columns, so cards of different lengths pack without gaps. */}
         <div className="reviews-masonry columns-1 md:columns-2 lg:columns-3 gap-6">
           {reviews.map((review) => (
-            <ReviewCard key={review.id} quote={review.quote} />
+            <ReviewCard key={review.id} quote={review.quote} source={{ name: review.source.name, url: review.url }} />
           ))}
         </div>
 

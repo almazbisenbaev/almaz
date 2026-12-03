@@ -64,7 +64,7 @@ export default function Home() {
         <CoverWall projects={portfolioProjects} />
       </section>
 
-      <ReviewsSection marquee />
+      <ReviewsSection stack />
 
       <section aria-labelledby="cta-title" className="flex min-h-96 items-center bg-white py-20 lg:min-h-[30rem] lg:py-28">
         <div className="site-container flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">

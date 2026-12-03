@@ -212,7 +212,7 @@ export default function HeroIntro() {
           <div className="intro-pitch">
             <p className="intro-lead">
               From WordPress and WooCommerce to Next.js apps with AI built
-              in. 6+ years, 30+ sites shipped, 5.0 on Upwork.
+              in. 8+ years, 100+ sites shipped, 5.0 on Upwork.
             </p>
             <div className="intro-actions">
               <Button href={PROFILES.telegram} variant="black">
