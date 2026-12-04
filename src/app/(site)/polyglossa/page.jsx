@@ -48,7 +48,6 @@ export default function PagePolyglossa() {
         <dl className={styles.facts}>
           <div><dt>My role</dt><dd>{project.category}</dd></div>
           <div><dt>Built with</dt><dd>Next.js · Supabase · Expo · Meta AI</dd></div>
-          <div><dt>Type</dt><dd>Own product</dd></div>
         </dl>
       </header>
 
@@ -56,8 +55,8 @@ export default function PagePolyglossa() {
         <div className={styles.overview}>
           <h2 id="overview-title">Overview</h2>
           <p>
-            Polyglossa is my own product. Learners pick an AI character with
-            its own personality and interests, then keep a text conversation
+            In Polyglossa, learners pick an AI character with its own
+            personality and interests, then keep a text conversation
             going in the language they are learning. I designed it and built
             the web app, the backend, the Android app and the AI features.
           </p>

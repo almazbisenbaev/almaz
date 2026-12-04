@@ -1,0 +1,195 @@
+/* Section header concepts. Everything is scoped under .sh-page. */
+.sh-page {
+  --sh-ink: #171717;
+  --sh-muted: #6b6762;
+  --sh-line: #e2dbd1;
+  --sh-tile: #efe8de;
+  color: var(--sh-ink);
+  overflow-x: clip;
+  padding-bottom: 96px;
+}
+.sh-page *, .sh-page *::before, .sh-page *::after { box-sizing: border-box; }
+.sh-page a:focus-visible { border-radius: 8px; box-shadow: 0 0 0 3px var(--background), 0 0 0 5px var(--sh-ink); }
+
+/* ---------- Page chrome ---------- */
+.sh-intro { padding-block: 48px 8px; }
+.sh-intro-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sh-muted); }
+.sh-intro h1 { margin-top: 16px; font-size: clamp(40px, 6.4vw, 88px); font-weight: 800; line-height: .98; letter-spacing: var(--title-tracking); }
+.sh-intro-lead { margin-top: 24px; max-width: 600px; font-size: 18px; line-height: 1.55; color: var(--sh-muted); }
+.sh-intro-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.sh-intro-nav a { display: inline-flex; gap: 8px; padding: 10px 16px; border: 1px solid var(--sh-line); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; transition: border-color .2s; }
+.sh-intro-nav a:hover { border-color: var(--sh-ink); }
+.sh-intro-nav span { color: var(--sh-muted); font-variant-numeric: tabular-nums; }
+
+/* The concept label is deliberately unlike any header it introduces: a small
+   tinted note, so it is never mistaken for part of the demo below it. */
+.sh-concept { scroll-margin-top: 16px; padding-top: 88px; }
+.sh-concept-head { margin-bottom: 20px; }
+.sh-concept-head > * { max-width: 620px; }
+.sh-concept-number { display: inline-block; padding: 5px 10px; border-radius: 6px; background: #3300ff; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sh-concept-head h2 { margin-top: 14px; font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+.sh-concept-head p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--sh-muted); }
+
+/* ---------- Demo frame and placeholder content ---------- */
+.sh-demo { border-block: 1px dashed #cfc6b9; padding-block: 0 8px; }
+.sh-section { padding-bottom: 96px; }
+.sh-section--tail { padding-top: 24px; }
+.sh-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.sh-tiles span { aspect-ratio: 4 / 3; border-radius: 20px; background: var(--sh-tile); }
+.sh-tiles--fade-top { mask-image: linear-gradient(to bottom, transparent, #000 85%); }
+.sh-tiles--fade-bottom { mask-image: linear-gradient(to top, transparent, #000 85%); }
+.sh-section:last-child { padding-bottom: 16px; }
+.sh-action { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.sh-action svg { height: 10px; }
+.sh-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.sh-eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.sh-lede { max-width: 340px; font-size: 17px; line-height: 1.5; color: var(--sh-muted); text-wrap: pretty; }
+@media (max-width: 767px) {
+  .sh-tiles { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .sh-tiles span:nth-child(3n) { display: none; }
+  .sh-section { padding-bottom: 64px; }
+}
+
+/* ---------- Rule and index ---------- */
+.sh-rule { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 8px 24px; margin-bottom: 40px; padding-top: 22px; border-top: 2px solid var(--sh-ink); }
+.sh-rule-number { font-size: 14px; font-weight: 600; color: var(--sh-muted); font-variant-numeric: tabular-nums; }
+.sh-rule h3 { font-size: clamp(30px, 4.4vw, 60px); font-weight: 800; line-height: 1; letter-spacing: var(--title-tracking); }
+@media (max-width: 639px) {
+  .sh-rule { grid-template-columns: auto 1fr; margin-bottom: 28px; }
+  .sh-rule .sh-action { grid-column: 2; }
+}
+
+/* ---------- Panels ---------- */
+.sh-demo--panels { padding: 12px 12px 20px; }
+.sh-demo--panels .sh-section { margin-bottom: 12px; padding-block: 72px; border-radius: 40px; background: #fff; }
+.sh-demo--panels .sh-section--tail { padding-block: 0 72px; border-radius: 0 0 40px 40px; }
+.sh-demo--panels .sh-section:nth-child(2) { --sh-tile: #2b2825; --sh-muted: #a9a39a; background: #141312; color: #f3efe9; }
+.sh-demo--panels .sh-section:last-child { margin-bottom: 0; padding-bottom: 40px; border-radius: 40px 40px 0 0; background: #ffe1c7; --sh-tile: #f7cfaa; --sh-muted: #6f5a47; }
+.sh-panel-head { margin-bottom: 48px; }
+.sh-chip { display: inline-flex; gap: 10px; padding: 7px 14px; border: 1px solid currentColor; border-radius: 999px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sh-chip span { opacity: .7; }
+.sh-panel-head h3 { margin-top: 22px; font-size: clamp(40px, 5.6vw, 80px); font-weight: 800; line-height: .98; letter-spacing: var(--title-tracking); }
+.sh-panel-head .sh-lede { margin-top: 18px; }
+@media (max-width: 767px) {
+  .sh-demo--panels { padding-inline: 6px; }
+  .sh-demo--panels .sh-section { padding-block: 44px; border-radius: 28px; }
+  .sh-demo--panels .sh-section--tail { padding-block: 0 44px; border-radius: 0 0 28px 28px; }
+  .sh-demo--panels .sh-section:last-child { border-radius: 28px 28px 0 0; }
+  .sh-panel-head { margin-bottom: 32px; }
+}
+
+/* ---------- Outline numeral ---------- */
+.sh-numeral { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 12px 36px; margin-bottom: 48px; padding-top: 28px; border-top: 2px solid var(--sh-ink); }
+.sh-numeral-number { font-size: clamp(96px, 15vw, 220px); font-weight: 800; line-height: .76; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 2px var(--sh-ink); font-variant-numeric: tabular-nums; }
+.sh-numeral h3 { font-size: clamp(32px, 4.6vw, 64px); font-weight: 800; line-height: 1; letter-spacing: var(--title-tracking); }
+.sh-numeral .sh-lede { margin-top: 12px; }
+.sh-numeral .sh-action { padding-bottom: 6px; }
+@media (max-width: 767px) {
+  .sh-numeral { grid-template-columns: auto 1fr; gap: 12px 20px; margin-bottom: 32px; }
+  .sh-numeral .sh-action { grid-column: 1 / -1; }
+  .sh-numeral-number { -webkit-text-stroke-width: 1.5px; }
+}
+
+/* ---------- Shared by the panel-based concepts ---------- */
+.sh-demo--folders, .sh-demo--aurora, .sh-demo--cutout, .sh-demo--marks { padding: 0 12px 20px; }
+.sh-mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--sh-muted); }
+.sh-panel-title { font-size: clamp(40px, 5.6vw, 80px); font-weight: 800; line-height: .98; letter-spacing: var(--title-tracking); }
+
+/* ---------- Folder tabs ---------- */
+.sh-demo--folders .sh-section { --panel: #fff; position: relative; margin-top: 68px; padding-block: 56px 72px; border-radius: 0 36px 36px 36px; background: var(--panel); }
+.sh-demo--folders .sh-section--tail { margin-top: 0; padding-top: 0; border-radius: 0 0 36px 36px; }
+.sh-demo--folders .sh-section:nth-child(2) { --panel: #141312; --sh-tile: #2b2825; --sh-muted: #a9a39a; color: #f3efe9; }
+.sh-demo--folders .sh-section:nth-child(3) { --panel: #d9f2e6; --sh-tile: #bfe4d2; --sh-muted: #4f6a5d; padding-bottom: 40px; }
+/* The tab is the same colour as its panel; the small curve to its right is a
+   radial-gradient cut-out, so the tab flows into the panel's top edge. */
+.sh-folder-tab { position: absolute; top: -48px; left: 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 28px 0 32px; border-radius: 22px 22px 0 0; background: var(--panel); font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.sh-folder-tab span { opacity: .55; font-variant-numeric: tabular-nums; }
+.sh-folder-tab::after { content: ""; position: absolute; bottom: 0; left: 100%; width: 22px; height: 22px; background: radial-gradient(circle at 100% 0, transparent 21.5px, var(--panel) 22px); }
+.sh-folder-head { margin-bottom: 44px; }
+.sh-folder-head h3 { font-size: clamp(40px, 5.6vw, 80px); font-weight: 800; line-height: .98; letter-spacing: var(--title-tracking); }
+.sh-folder-head .sh-lede { margin-top: 18px; }
+
+/* ---------- Aurora panel ---------- */
+.sh-demo--aurora .sh-section { position: relative; margin-top: 12px; padding-block: 0 72px; border-radius: 40px; background: #fff; overflow: clip; }
+.sh-demo--aurora .sh-section--tail { margin-top: 0; border-radius: 0 0 40px 40px; }
+.sh-demo--aurora .sh-section:last-child { padding-bottom: 40px; }
+.sh-aurora-head { position: relative; isolation: isolate; margin-bottom: 8px; padding-block: 88px 64px; }
+.sh-aurora-wash { position: absolute; inset: 0; z-index: -1; mask-image: linear-gradient(to bottom, #000 20%, transparent); }
+.sh-aurora-wash::before,
+.sh-aurora-wash::after { content: ""; position: absolute; inset: 0; }
+.sh-aurora-wash::before { background: radial-gradient(ellipse at 8% 0%, #ffb574 0%, transparent 50%), radial-gradient(ellipse at 40% 10%, #ff9fb6 0%, transparent 50%), radial-gradient(ellipse at 72% 0%, #b9a0ff 0%, transparent 55%), radial-gradient(ellipse at 100% 20%, #9bf2d7 0%, transparent 50%), #fff2e4; }
+.sh-demo--aurora .sh-section:nth-child(3) .sh-aurora-wash::before { background: radial-gradient(ellipse at 5% 10%, #9bf2d7 0%, transparent 50%), radial-gradient(ellipse at 45% 0%, #ffe49a 0%, transparent 50%), radial-gradient(ellipse at 95% 5%, #ffb574 0%, transparent 55%), #fff2e4; }
+.sh-aurora-wash::after { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23grain)' d='M0 0h180v180H0z'/%3E%3C/svg%3E"); background-size: 180px 180px; mix-blend-mode: overlay; opacity: .45; }
+.sh-aurora-head h3 { margin-top: 18px; font-size: clamp(44px, 6.4vw, 96px); font-weight: 800; line-height: .96; letter-spacing: var(--title-tracking); }
+.sh-aurora-head .sh-lede { margin-top: 18px; color: #4a4642; }
+
+/* ---------- Corner cut-out ---------- */
+.sh-demo--cutout .sh-section { --cut: 30px; position: relative; margin-top: 12px; padding-block: 60px 72px; border-radius: 36px; background: #fff; }
+.sh-demo--cutout .sh-section--tail { margin-top: 0; padding-top: 0; border-radius: 0 0 36px 36px; }
+.sh-demo--cutout .sh-section:last-child { padding-bottom: 40px; }
+/* A block in the page colour covers the panel's corner; the two small squares
+   beside it are radial-gradient cut-outs that round the panel back into it. */
+.sh-cutout { position: absolute; top: 0; right: 0; padding: 0 0 12px 12px; border-radius: 0 0 0 var(--cut); background: var(--background); }
+.sh-cutout::before,
+.sh-cutout::after { content: ""; position: absolute; width: var(--cut); height: var(--cut); background: radial-gradient(circle at 0 100%, transparent calc(var(--cut) - .5px), var(--background) var(--cut)); }
+.sh-cutout::before { top: 0; right: 100%; }
+.sh-cutout::after { top: 100%; right: 0; }
+.sh-cutout-link { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding-inline: 24px; border-radius: 999px; background: var(--sh-ink); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.sh-cutout-link svg { height: 10px; }
+.sh-cutout-head { margin-bottom: 44px; }
+.sh-cutout-label { display: flex; gap: 10px; margin-bottom: 20px; font-size: 14px; font-weight: 600; }
+.sh-cutout-label span { color: var(--sh-muted); font-variant-numeric: tabular-nums; }
+.sh-cutout-head .sh-lede { margin-top: 18px; }
+
+/* ---------- Crop marks ---------- */
+.sh-demo--marks .sh-section {
+  --mark: linear-gradient(var(--sh-ink), var(--sh-ink));
+  margin-top: 28px; padding-block: 56px 64px;
+  background:
+    var(--mark) top left / 30px 2px, var(--mark) top left / 2px 30px,
+    var(--mark) top right / 30px 2px, var(--mark) top right / 2px 30px,
+    var(--mark) bottom left / 30px 2px, var(--mark) bottom left / 2px 30px,
+    var(--mark) bottom right / 30px 2px, var(--mark) bottom right / 2px 30px;
+  background-repeat: no-repeat;
+}
+.sh-demo--marks .sh-section--tail { margin-top: 0; padding-top: 0; background-size: 0 0, 0 0, 0 0, 0 0, 30px 2px, 2px 30px, 30px 2px, 2px 30px; }
+.sh-demo--marks .sh-section:last-child { padding-bottom: 40px; background-size: 30px 2px, 2px 30px, 30px 2px, 2px 30px, 0 0, 0 0, 0 0, 0 0; }
+.sh-marks-head { margin-bottom: 44px; }
+.sh-marks-head .sh-panel-title { margin-top: 18px; }
+.sh-marks-head .sh-lede { margin-top: 18px; }
+
+/* ---------- Step rule ---------- */
+.sh-steps { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 22px 24px; margin-bottom: 40px; }
+.sh-steps-rule { grid-column: 1 / -1; display: flex; gap: 8px; }
+.sh-steps-rule span { flex: 1; height: 3px; border-radius: 3px; background: #dcd4c8; }
+.sh-steps-rule span[data-done="true"] { background: var(--sh-ink); }
+.sh-steps h3 { font-size: clamp(30px, 4.4vw, 60px); font-weight: 800; line-height: 1; letter-spacing: var(--title-tracking); }
+
+/* ---------- Aurora rule ---------- */
+.sh-glow { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 28px 48px; margin-bottom: 44px; }
+.sh-glow-bar { grid-column: 1 / -1; height: 12px; border-radius: 999px; background: linear-gradient(90deg, #ffb574, #ff9fb6 35%, #b9a0ff 68%, #9bf2d7); }
+.sh-section:nth-child(3) .sh-glow-bar { background: linear-gradient(90deg, #9bf2d7, #ffe49a 40%, #ffb574 75%, #ff9fb6); }
+.sh-glow h3 { font-size: clamp(36px, 5.2vw, 72px); font-weight: 800; line-height: 1; letter-spacing: var(--title-tracking); }
+.sh-glow h3 span { margin-right: .9em; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--sh-muted); vertical-align: top; font-variant-numeric: tabular-nums; }
+.sh-glow .sh-lede { padding-bottom: 6px; }
+
+/* ---------- Shape marker ---------- */
+.sh-shapes { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px 24px; margin-bottom: 40px; padding-top: 28px; border-top: 1px solid var(--sh-ink); }
+.sh-shape { width: clamp(34px, 4.4vw, 58px); aspect-ratio: 1; background: #3300ff; }
+.sh-shape--1 { border-radius: 50%; }
+.sh-shape--2 { border-radius: 4px; }
+.sh-shape--3 { clip-path: polygon(50% 4%, 100% 96%, 0 96%); }
+.sh-shapes h3 { font-size: clamp(32px, 4.8vw, 66px); font-weight: 800; line-height: 1; letter-spacing: var(--title-tracking); }
+
+@media (max-width: 767px) {
+  .sh-demo--folders, .sh-demo--aurora, .sh-demo--cutout, .sh-demo--marks { padding-inline: 6px; }
+  .sh-demo--folders .sh-section { padding-block: 40px 48px; border-radius: 0 26px 26px 26px; }
+  .sh-demo--aurora .sh-section { border-radius: 28px; padding-bottom: 44px; }
+  .sh-aurora-head { padding-block: 56px 40px; }
+  .sh-demo--cutout .sh-section { --cut: 22px; padding-block: 84px 48px; border-radius: 26px; }
+  .sh-cutout-link { height: 44px; padding-inline: 18px; font-size: 13px; }
+  .sh-demo--marks .sh-section { padding-block: 40px 48px; }
+  .sh-steps, .sh-shapes { grid-template-columns: auto 1fr; margin-bottom: 28px; }
+  .sh-steps .sh-action, .sh-shapes .sh-action { grid-column: 1 / -1; }
+  .sh-glow { grid-template-columns: 1fr; gap: 20px; margin-bottom: 28px; }
+}

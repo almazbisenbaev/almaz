@@ -34,7 +34,7 @@ Freelance Full-Stack Web Developer based in Astana, Kazakhstan, with a UX/design
 - [muafaktur.de](https://muafaktur.de) - E-commerce site for beauty products and training courses (WooCommerce)
 - [monitask.com](https://monitask.com) - Multilingual WordPress solution with automated page generation
 
-### Own Products
+### Apps
 - [Polyglossa](https://helloalmaz.com/polyglossa) - Language practice app where learners chat with AI personas in 16 languages; web and Android apps on one backend (Next.js, Supabase, Expo, LLM APIs). In beta.
 - [Planets and Stars](https://planets-and-stars.vercel.app/) - Interactive 3D size comparison of planets, moons, stars and black holes (Next.js, Three.js)
 

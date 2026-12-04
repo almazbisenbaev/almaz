@@ -13,9 +13,9 @@
  *   client      Agency the work was delivered through; absent for direct
  *               clients, and the attribution line is then omitted.
  *   clientUrl   The agency's site.
- *   own         True for my own products rather than client work; the credit
- *               line then reads "Own product", and the entry is left out of
- *               the WordPress landing page.
+ *   own         True for my own products rather than client work. No credit
+ *               line is shown; the entry sorts after client work on the home
+ *               page and is left out of the WordPress landing page.
  *   skills      Tags listed beside the description.
  *   homepage    Include in the curated set on the home and WordPress pages.
  *   spotlight   A single cover image, color, label, and short line for Spotlight.
@@ -116,6 +116,22 @@ export const works = [
     ],
   },
   {
+    name: "Glowy Icons",
+    title: "figma.com",
+    url: "https://www.figma.com/community/file/1452663046127877131/glowy-icons-v1-2",
+    buttonText: "View on Figma",
+    year: "2025",
+    description: "Bright vector icons with soft, glowing shadows. Free on Figma Community.",
+    category: "Icon design",
+    own: true,
+    skills: ["Figma", "Icon design"],
+    homepage: true,
+    spotlight: { image: '/images/project-glowy.jpg', width: 800, height: 600, tone: '#ffffff', label: 'Design resource', note: 'Icons with a little glow.' },
+    media: [
+      { src: "/images/project-glowy.jpg", width: 800, height: 600, alt: "Glowy vector icons, including a heart, star, bell and chat bubble, each with a soft colored shadow" },
+    ],
+  },
+  {
     name: "M Javed Aslam",
     title: "mjavedaslam.com",
     url: "https://mjavedaslam.com",
@@ -169,8 +185,6 @@ export const works = [
     year: "2021",
     description: "Multilingual WordPress website with hundreds of pages all generated and updated automatically",
     category: "Development",
-    client: "Mindlind",
-    clientUrl: "//mindlind.de",
     skills: ["WordPress", "Automation"],
     homepage: true,
     spotlight: { image: '/portfolio/monitask.jpg', width: 1560, height: 781, tone: '#cddbea', label: 'Software', note: 'One system. Hundreds of pages.' },

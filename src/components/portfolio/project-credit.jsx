@@ -1,13 +1,4 @@
 export default function ProjectCredit({ project }) {
-  if (project.own) {
-    return (
-      <>
-        <span>Own product</span>
-        <span aria-hidden="true">·</span>
-      </>
-    );
-  }
-
   if (!project.client) return null;
 
   return (

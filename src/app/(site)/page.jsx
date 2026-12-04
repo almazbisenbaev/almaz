@@ -1,16 +1,13 @@
 // Original grid dependencies, preserved for reuse:
 // import Image from "next/image";
 // import { ChevronRight } from "lucide-react";
-import { ArrowUpRight } from 'lucide-react';
-
-import SideProjects from '@/components/side-projects/side-projects';
+import Channels from '@/components/channels/channels';
 import TechMarquee from '@/components/tech-marquee/tech-marquee';
 import HeroIntro from '@/components/hero-intro/hero-intro';
-import Button from '@/components/button/button';
+import CtaBanner from '@/components/cta-banner/cta-banner';
 import ReviewsSection from '@/components/reviews-section/reviews-section';
 import CoverWall from '@/components/portfolio/cover-wall';
 import { portfolioProjects } from "@/data/works";
-import { PROFILES } from "@/lib/site";
 
 /**
  * One card in the "Personal projects" grid. The visual is passed in because it
@@ -66,33 +63,14 @@ export default function Home() {
 
       <ReviewsSection stack />
 
-      <section aria-labelledby="cta-title" className="flex min-h-96 items-center bg-white py-20 lg:min-h-[30rem] lg:py-28">
-        <div className="site-container flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-          <div className="max-w-2xl">
-            <h2 id="cta-title" className="max-w-xl text-3xl font-bold leading-[1.08] tracking-title sm:text-4xl xl:text-5xl">
-              Let’s build your next website.
-            </h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-600">
-              A business website, an online store, or a web app with AI
-              built in. Tell me what you need and I’ll suggest a way to build it.
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-col items-stretch gap-3 max-sm:w-full">
-            <Button href={PROFILES.telegram} variant="telegram" className="whitespace-nowrap max-sm:w-full max-sm:px-4!">
-              <span>Telegram</span>
-              <ArrowUpRight aria-hidden="true" size={20} className="shrink-0" />
-            </Button>
-            <Button href={PROFILES.whatsapp} variant="whatsapp" className="whitespace-nowrap max-sm:w-full max-sm:px-4!">
-              WhatsApp
-            </Button>
-            <Button href={PROFILES.upwork} variant="secondary" className="whitespace-nowrap max-sm:w-full max-sm:px-4!">
-              Hire me on Upwork
-            </Button>
-          </div>
-        </div>
-      </section>
+      <CtaBanner
+        id="cta-title"
+        title="Let’s build your next website."
+        description="A business website, an online store, or a web app with AI built in. Tell me what you need and I’ll suggest a way to build it."
+        imageAlt="Almaz Bissenbayev - Web Developer"
+      />
 
-      <SideProjects />
+      <Channels />
 
       {/* Original personal-project grid, preserved for reuse.
       <div className="section">

@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react";
 
 import ReviewsSection from "@/components/reviews-section/reviews-section";
 import PortfolioSpotlight from "@/components/portfolio-spotlight/portfolio-spotlight";
+import CtaBanner from "@/components/cta-banner/cta-banner";
 import Button from "@/components/button/button";
 import { wordpressWorks } from "@/data/works";
 import { AUTHOR_JOB_TITLE, AUTHOR_NAME, PROFILES, SITE_URL } from "@/lib/site";
@@ -467,58 +468,12 @@ export default function WordPressDeveloperPage() {
       </div>
 
 
-      <div className="site-container py-16 md:py-24">
-        <div className="bg-[#0A0A0A] relative overflow-hidden rounded-[32px] md:rounded-[40px] text-white border border-white/10 p-8 sm:p-12 lg:p-20">
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-            <div className="lg:col-span-7 flex flex-col justify-center">
-
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-title leading-[1.08] text-white">Need a WordPress developer you can rely on?</h2>
-
-              <p className="mt-6 text-base sm:text-xl text-neutral-300 leading-relaxed max-w-xl">
-                Send me your website or designs, what you need help with, and
-                your ideal launch date. I'll review the details and suggest a
-                practical next step.
-              </p>
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Button href={PROFILES.telegram} variant="telegram" className="h-12 px-6">
-                  Telegram
-                  <ExternalLink size={18} />
-                </Button>
-                <Button
-                  href={PROFILES.whatsapp}
-                  variant="whatsapp"
-                  className="h-12 px-6"
-                >
-                  WhatsApp
-                  <ExternalLink size={18} />
-                </Button>
-                <Button
-                  href={PROFILES.upwork}
-                  variant="outline-white"
-                  className="h-12 px-6"
-                >
-                  Hire me on Upwork
-                  <ExternalLink size={18} />
-                </Button>
-              </div>
-            </div>
-            <div className="lg:col-span-5 relative group">
-              <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5] w-full rounded-2xl md:rounded-3xl overflow-hidden bg-neutral-900">
-                <Image
-                  src="/images/me-2.jpg"
-                  alt="Almaz Bissenbayev - WordPress Developer"
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
+      <CtaBanner
+        id="cta-title"
+        title="Need a WordPress developer you can rely on?"
+        description="Send me your website or designs, what you need help with, and your ideal launch date. I'll review the details and suggest a practical next step."
+        imageAlt="Almaz Bissenbayev - WordPress Developer"
+      />
 
     </div>
   );

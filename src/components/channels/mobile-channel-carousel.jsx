@@ -2,7 +2,7 @@
 
 import { useId, useSyncExternalStore } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
-import s from './side-projects.module.css';
+import s from './channels.module.css';
 
 const mobileQuery = '(max-width: 767px)';
 
@@ -12,7 +12,7 @@ function subscribeMobile(callback) {
   return () => query.removeEventListener('change', callback);
 }
 
-export default function MobileProjectCarousel({ children }) {
+export default function MobileChannelCarousel({ labelledBy, children }) {
   const instructionsId = useId();
   const isMobile = useSyncExternalStore(subscribeMobile, () => window.matchMedia(mobileQuery).matches, () => false);
   const [viewportRef, carousel] = useEmblaCarousel({
@@ -38,14 +38,14 @@ export default function MobileProjectCarousel({ children }) {
 
   return <>
     <p id={instructionsId} className={s.srOnly} hidden={!isMobile}>
-      Swipe or drag to explore the projects. Use the left and right arrow keys, Home and End with a keyboard. Tab moves to project links.
+      Swipe or drag to explore the channels. Use the left and right arrow keys, Home and End with a keyboard. Tab moves to the links.
     </p>
     <div
       ref={viewportRef}
       className={s.viewport}
       role={isMobile ? 'region' : undefined}
       aria-roledescription={isMobile ? 'carousel' : undefined}
-      aria-labelledby={isMobile ? 'side-projects-title' : undefined}
+      aria-labelledby={isMobile ? labelledBy : undefined}
       aria-describedby={isMobile ? instructionsId : undefined}
       tabIndex={isMobile ? 0 : undefined}
       onKeyDown={handleKeyDown}

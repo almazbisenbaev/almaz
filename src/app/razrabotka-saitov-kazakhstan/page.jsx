@@ -273,7 +273,7 @@ export default function KazakhstanPage() {
               <h3 className="mt-2 text-2xl font-semibold tracking-title">{project.name}</h3>
               <p className="text-base text-neutral-600 leading-relaxed mt-3 mb-5">{project.description}</p>
               <p className="text-xs text-neutral-500 mt-auto">
-                {project.year} · Для <a href={project.clientUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">{project.client}</a>
+                {project.year}{project.client && <> · Для <a href={project.clientUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">{project.client}</a></>}
               </p>
               <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 self-start items-center gap-2 mt-2 sm:mt-4 text-sm font-semibold hover:text-[crimson] transition-colors">
                 Посмотреть сайт <span className="sr-only">{project.name}</span> <ArrowUpRight size={16} aria-hidden="true" />
