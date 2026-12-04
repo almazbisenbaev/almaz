@@ -1,0 +1,321 @@
+/* Concept E — Departures. Signal yellow, black, and one split-flap board. */
+
+html:has(.dp) {
+  background: #f0b90f;
+  overscroll-behavior: none;
+}
+
+.dp {
+  --ink: #141414;
+  --wall: #f0b90f;
+  --amber: #ffc832;
+  --paper: #f4f0e4;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--dp-sans), system-ui, sans-serif;
+}
+
+.dp *,
+.dp *::before,
+.dp *::after {
+  box-sizing: border-box;
+}
+
+.dp a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dp-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.dp.is-ready .dp-canvas {
+  opacity: 1;
+}
+
+/* The rectangle the board is fitted into, clear of the bars above and below. */
+.dp-stage {
+  position: absolute;
+  inset: 78px 30px 100px;
+  pointer-events: none;
+}
+
+.dp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- top bar ---------- */
+.dp-nav {
+  position: absolute;
+  top: 18px;
+  right: 30px;
+  left: 30px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dp-logo {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.dp-sign {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--amber);
+  font-size: 26px;
+}
+
+.dp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--amber) !important;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dp-btn:hover {
+  transform: translateY(-2px);
+}
+
+.dp-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- links over the flaps ---------- */
+.dp-hits a,
+.dp-hits button {
+  position: absolute;
+  z-index: 2;
+  margin: -3px -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  box-sizing: content-box;
+  padding: 3px 4px;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.dp-hits a:hover,
+.dp-hits button:hover {
+  background: rgba(255, 200, 50, 0.1);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 200, 50, 0.7);
+}
+
+.dp a:focus-visible,
+.dp button:focus-visible {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.dp-hits a:focus-visible,
+.dp-hits button:focus-visible {
+  outline-color: var(--amber);
+  outline-offset: 0;
+}
+
+/* ---------- board selector ---------- */
+.dp-tabs {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+
+.dp-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px 11px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.dp-tabs b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(244, 240, 228, 0.14);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dp-tabs button:hover {
+  background: rgba(244, 240, 228, 0.1);
+}
+
+.dp-tabs button[aria-current="true"] {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.dp-tabs button[aria-current="true"] b {
+  background: var(--ink);
+  color: var(--amber);
+}
+
+.dp-tabs button:focus-visible {
+  outline-color: var(--amber);
+}
+
+.dp-hint {
+  position: absolute;
+  bottom: 38px;
+  left: 30px;
+  z-index: 3;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.62;
+}
+
+/* ---------- without WebGL ---------- */
+.dp-flat {
+  position: absolute;
+  inset: 78px 30px 100px;
+  display: grid;
+  gap: 18px;
+  align-content: center;
+  justify-items: center;
+  overflow: auto;
+}
+
+.dp-flat pre {
+  margin: 0;
+  padding: 22px 26px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: clamp(11px, 1.35vw, 19px);
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+}
+
+.dp-flat ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  list-style: none;
+}
+
+.dp-flat a {
+  text-decoration: underline;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px) {
+  .dp-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .dp-stage,
+  .dp-flat {
+    inset: 68px 8px 78px;
+  }
+
+  .dp-nav {
+    top: 14px;
+    right: 14px;
+    left: 14px;
+  }
+
+  .dp-logo {
+    font-size: 22px;
+  }
+
+  .dp-sign {
+    width: 34px;
+    height: 34px;
+    font-size: 23px;
+  }
+
+  .dp-btn {
+    padding: 11px 16px;
+    font-size: 15px;
+  }
+
+  .dp-tabs {
+    bottom: 14px;
+    gap: 2px;
+    padding: 5px;
+  }
+
+  .dp-tabs button {
+    padding: 10px 11px;
+    font-size: 14px;
+  }
+
+  .dp-tabs b {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-canvas,
+  .dp-btn {
+    transition: none;
+  }
+}

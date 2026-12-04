@@ -1,0 +1,212 @@
+/* Concept I — Drone Show. A night sky, a lit field, and one mint signal. */
+
+html:has(.ds) {
+  background: #03040c;
+  overscroll-behavior: none;
+}
+
+.ds {
+  --ds-horizon: 86vh;
+  --cc-ink: #f2f4ff;
+  --cc-soft: rgba(242, 244, 255, 0.66);
+  --cc-line: rgba(242, 244, 255, 0.2);
+  --cc-accent: #8df3cf;
+  --cc-accent-ink: #06121a;
+  --cc-pill: #f2f4ff;
+  --cc-pill-ink: #090c1e;
+  --cc-display: var(--ds-sans), system-ui, sans-serif;
+  --cc-display-weight: 700;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  /* The sky lightens down to the horizon the engine reports; the field is below it. */
+  background:
+    radial-gradient(44vw 130px at 32vw var(--ds-horizon), rgba(255, 170, 92, 0.2), transparent 72%),
+    linear-gradient(
+      to bottom,
+      #03040c 0,
+      #060a20 calc(var(--ds-horizon) * 0.5),
+      #0d1538 calc(var(--ds-horizon) * 0.86),
+      #1b2350 var(--ds-horizon),
+      #05060d var(--ds-horizon),
+      #030409 100%
+    );
+  font-family: var(--ds-sans), system-ui, sans-serif;
+}
+
+.ds-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.ds.is-ready .ds-canvas {
+  opacity: 1;
+}
+
+/* The patch of sky the figures are fitted into. */
+.ds-stage {
+  position: absolute;
+  top: 92px;
+  bottom: 134px;
+  left: 3vw;
+  width: 57vw;
+}
+
+.ds .cc-nav {
+  top: 20px;
+  right: 3vw;
+  left: 3vw;
+}
+
+.ds .cc-tabs {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ds .cc-tabs ol {
+  background: rgba(5, 7, 20, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.ds .cc-panel {
+  top: 92px;
+  right: 4vw;
+  bottom: 134px;
+  left: 63vw;
+  align-items: center;
+}
+
+.ds .cc-body {
+  margin-top: 22px;
+}
+
+.ds .cc-card h1,
+.ds .cc-card h2 {
+  font-size: clamp(30px, 3vw, 46px);
+}
+
+.ds .cc-work {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+  margin: 0 -14px;
+}
+
+.ds .cc-work a {
+  font-size: 16px;
+}
+
+.ds .cc-chips {
+  margin-top: 18px;
+}
+
+.ds-hint {
+  position: absolute;
+  bottom: 26px;
+  left: 3vw;
+  z-index: 3;
+  margin: 0;
+  color: var(--cc-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------- without WebGL ---------- */
+.ds-nogl {
+  overflow: auto;
+  background: #05071a;
+}
+
+.ds-nogl .ds-stage,
+.ds-nogl .ds-canvas {
+  display: none;
+}
+
+.ds-nogl .cc-panel {
+  position: static;
+  display: block;
+  width: min(720px, 90vw);
+  margin: 0 auto;
+  padding: 110px 0 60px;
+}
+
+.ds-nogl .cc-card {
+  margin-bottom: 72px;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 900px) {
+  .ds {
+    background:
+      radial-gradient(90vw 90px at 50vw var(--ds-horizon), rgba(255, 170, 92, 0.2), transparent 72%),
+      linear-gradient(
+        to bottom,
+        #03040c 0,
+        #060a20 calc(var(--ds-horizon) * 0.45),
+        #0d1538 calc(var(--ds-horizon) * 0.84),
+        #1b2350 var(--ds-horizon),
+        #05060d var(--ds-horizon),
+        #030409 100%
+      );
+  }
+
+  .ds-stage {
+    top: 62px;
+    right: 8px;
+    bottom: auto;
+    left: 8px;
+    width: auto;
+    height: 35vh;
+  }
+
+  .ds .cc-nav {
+    top: 14px;
+    right: 18px;
+    left: 20px;
+  }
+
+  .ds .cc-tabs {
+    top: auto;
+    bottom: 14px;
+  }
+
+  .ds .cc-tabs ol {
+    background: #05060d;
+  }
+
+  .ds .cc-panel {
+    top: calc(62px + 35vh + 66px);
+    right: 9px;
+    bottom: 72px;
+    left: 9px;
+    align-items: start;
+    padding: 0 11px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .ds .cc-body {
+    margin-top: 12px;
+  }
+
+  .ds .cc-work {
+    margin: 0 -11px;
+  }
+
+  .ds-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-canvas {
+    transition: none;
+  }
+}

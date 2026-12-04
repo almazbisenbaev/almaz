@@ -1,0 +1,838 @@
+/* Concept D — Brilliant. A pearl-white page; the only colour is what the stone throws. */
+
+html:has(.br) {
+  background: #f4f3ef;
+}
+
+.br {
+  --bg: #f4f3ef;
+  --ink: #0f1014;
+  --dim: rgba(15, 16, 20, 0.62);
+  --faint: rgba(15, 16, 20, 0.42);
+  --line: rgba(15, 16, 20, 0.13);
+  --spectrum: linear-gradient(100deg, #ff6a5c, #ffc24a, #74d99a, #5cc8ff, #8e7bff, #ff7ad1);
+  --gutter: clamp(20px, 3vw, 40px);
+  --max: 1320px;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  color: var(--ink);
+  background:
+    radial-gradient(90% 70% at 85% 0%, #ffffff 0%, rgba(255, 255, 255, 0) 60%),
+    var(--bg);
+  font-family: var(--br-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.br *,
+.br *::before,
+.br *::after {
+  box-sizing: border-box;
+}
+
+.br a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.br-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.br em {
+  font-style: italic;
+  font-weight: 340;
+}
+
+/* ---------- navigation ---------- */
+.br-nav {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: min(calc(100% - var(--gutter) * 2), var(--max));
+  padding: 7px 7px 7px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(244, 243, 239, 0.74);
+  backdrop-filter: blur(16px) saturate(1.4);
+  transform: translateX(-50%);
+}
+
+.br-nav nav {
+  display: flex;
+  gap: 4px;
+}
+
+.br-nav nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s, background 0.2s;
+}
+
+.br-nav nav a:hover {
+  color: var(--ink);
+  background: rgba(15, 16, 20, 0.06);
+}
+
+.br-nav .br-btn {
+  justify-self: end;
+}
+
+.br-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--br-serif), serif;
+  font-size: 22px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.br-logo-slot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+/* The drawn diamond holds the place until the real one docks there. */
+.br-logo-glyph {
+  width: 20px;
+  height: 20px;
+  opacity: calc(1 - var(--docked, 0));
+}
+
+.br-nogl .br-logo-glyph {
+  opacity: 1;
+}
+
+/* ---------- buttons ---------- */
+.br-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 24px;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff !important;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  isolation: isolate;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* A band of spectrum crosses the button, the way light crosses a facet. */
+.br-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--spectrum);
+  opacity: 0;
+  transform: translateX(-60%) skewX(-18deg);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s;
+}
+
+.br-btn:hover {
+  transform: translateY(-2px);
+}
+
+.br-btn:hover::before {
+  opacity: 0.9;
+  transform: translateX(0) skewX(0deg);
+}
+
+.br-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.br-btn--sm {
+  padding: 11px 17px;
+  font-size: 14px;
+}
+
+.br-btn--ghost {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink) !important;
+}
+
+.br-btn--ghost::before {
+  opacity: 0;
+}
+
+.br-btn--ghost:hover::before {
+  opacity: 0.28;
+}
+
+.br a:focus-visible,
+.br button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- hero ---------- */
+.br-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: center;
+  width: min(100%, var(--max));
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 118px var(--gutter) 64px;
+}
+
+.br-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.br-eyebrow-glyph {
+  width: 15px;
+  height: 15px;
+}
+
+.br-h1 {
+  margin: 22px 0 0;
+  font-family: var(--br-serif), serif;
+  font-size: clamp(44px, 5.5vw, 90px);
+  font-weight: 420;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.br-h1 > * {
+  display: block;
+}
+
+.br-lead {
+  max-width: 34ch;
+  margin: 26px 0 0;
+  color: var(--dim);
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.45;
+}
+
+.br-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.br-grades {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 46px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.br-grades dt {
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.br-grades dd {
+  margin: 6px 0 0;
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.br-grades b {
+  display: block;
+  color: var(--ink);
+  font-family: var(--br-serif), serif;
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 420;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- the stage: cover, stone, caption ---------- */
+.br-stage {
+  --gem: clamp(170px, 20vw, 300px);
+  --inset: clamp(36px, 5.4vw, 88px);
+  position: relative;
+  padding-left: var(--inset);
+}
+
+.br-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #e7e5df;
+  box-shadow:
+    0 0 0 1px rgba(15, 16, 20, 0.07),
+    0 44px 80px -36px rgba(28, 32, 48, 0.45),
+    0 14px 26px -16px rgba(28, 32, 48, 0.28);
+  transform: perspective(1500px) rotateY(calc(-5deg + var(--lean-x, 0deg))) rotateX(var(--lean-y, 0deg));
+}
+
+.br-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.br-cover img.is-previous {
+  z-index: 1;
+  visibility: visible;
+}
+
+/* A new project wipes in on the diagonal, with a band of spectrum on its edge. */
+.br-cover img.is-active {
+  z-index: 2;
+  visibility: visible;
+  animation: br-wipe 0.85s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+.br-cover-sheen {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  z-index: 3;
+  width: 26%;
+  background: var(--spectrum);
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  animation: br-sheen 0.85s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+@keyframes br-wipe {
+  from {
+    clip-path: polygon(0 0, 0 0, -30% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes br-sheen {
+  from {
+    opacity: 0.9;
+    transform: translateX(-120%) skewX(-16deg);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(420%) skewX(-16deg);
+  }
+}
+
+.br-gem {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  z-index: 2;
+  width: var(--gem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.br.is-turning .br-gem {
+  cursor: grabbing;
+}
+
+.br-caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  min-height: 62px;
+  margin: 20px 0 0 calc(var(--gem) - var(--inset) + 14px);
+}
+
+.br-count {
+  margin: 0;
+  color: var(--faint);
+  font-family: var(--br-serif), serif;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.br-count b {
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 420;
+}
+
+.br-now {
+  min-width: 0;
+  animation: br-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.br-now p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.br-now-name {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.br-now-meta {
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.br-steps {
+  display: flex;
+  gap: 6px;
+}
+
+.br-steps button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 17px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.br-steps button:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.br-hint {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  margin: 0;
+  color: var(--faint);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- sections ---------- */
+.br-section {
+  width: min(100%, var(--max));
+  margin: 0 auto;
+  padding: clamp(72px, 8vw, 116px) var(--gutter) 0;
+}
+
+.br-head {
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(30px, 3.4vw, 48px);
+}
+
+.br-h2 {
+  margin: 0;
+  font-family: var(--br-serif), serif;
+  font-size: clamp(36px, 4.3vw, 68px);
+  font-weight: 420;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.br-h2--xl {
+  font-size: clamp(42px, 5.4vw, 88px);
+}
+
+.br-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br-card {
+  display: grid;
+  gap: 6px;
+}
+
+.br-card-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--tone);
+}
+
+.br-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.br-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.5) 50%, transparent 62%), var(--spectrum);
+  background-blend-mode: overlay;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transform: translateX(-30%);
+  transition: opacity 0.4s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.br-card:hover .br-card-media img {
+  transform: scale(1.035);
+}
+
+.br-card:hover .br-card-media::after {
+  opacity: 0.75;
+  transform: translateX(0);
+}
+
+.br-card-row {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.br-card-num,
+.br-card-year {
+  color: var(--faint);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.br-card-name {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.br-card-year {
+  margin-left: auto;
+}
+
+.br-card-meta {
+  padding-left: 31px;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.br-quotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.br-quotes figure {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--ink);
+}
+
+.br-quotes blockquote {
+  margin: 0;
+  font-family: var(--br-serif), serif;
+  font-size: clamp(20px, 1.75vw, 26px);
+  font-weight: 380;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.br-quotes figcaption {
+  margin-top: auto;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.br-quotes figcaption a {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.br-quotes figcaption a:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.br-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br-stack li {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 18px 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+/* Each tool gets a small cut stone in its own colour. */
+.br-stack i {
+  width: 11px;
+  height: 11px;
+  background: var(--c);
+  clip-path: polygon(22% 0, 78% 0, 100% 36%, 50% 100%, 0 36%);
+}
+
+/* ---------- closing ---------- */
+.br-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  width: min(100%, var(--max));
+  margin: 0 auto;
+  padding: clamp(110px, 12vw, 180px) var(--gutter) 34px;
+}
+
+.br-cta .br-lead {
+  max-width: 44ch;
+}
+
+.br-cta-gem {
+  justify-self: center;
+  width: clamp(200px, 27vw, 400px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.br-footer {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 14px 28px;
+  justify-content: space-between;
+  margin-top: clamp(60px, 8vw, 120px);
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 14px;
+}
+
+.br-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br-footer a:hover {
+  color: var(--ink);
+}
+
+.br-footer p {
+  margin: 0;
+}
+
+/* ---------- entrance ---------- */
+.br-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease var(--d, 0ms), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+
+.br.is-ready .br-in,
+.br-nogl .br-in {
+  opacity: 1;
+  transform: none;
+}
+
+.br-canvas {
+  opacity: 0;
+  transition: opacity 0.9s ease 0.2s;
+}
+
+.br.is-ready .br-canvas {
+  opacity: 1;
+}
+
+@keyframes br-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- without WebGL ---------- */
+.br-nogl .br-canvas,
+.br-nogl .br-gem,
+.br-nogl .br-cta-gem,
+.br-nogl .br-hint {
+  display: none;
+}
+
+.br-nogl .br-caption {
+  margin-left: 0;
+}
+
+.br-nogl .br-stage {
+  padding-left: 0;
+}
+
+.br-nogl .br-cta {
+  grid-template-columns: 1fr;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px) {
+  .br-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .br-nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .br-nav nav {
+    display: none;
+  }
+
+  /* One column: the copy, then the stone and cover, then the grades. */
+  .br-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+    padding-top: 104px;
+    padding-bottom: 56px;
+  }
+
+  .br-hero-copy {
+    display: contents;
+  }
+
+  .br-stage {
+    order: 2;
+    margin-top: 44px;
+  }
+
+  .br-grades {
+    order: 3;
+    margin-top: 84px;
+  }
+
+  .br-stage {
+    --gem: clamp(120px, 34vw, 210px);
+    --inset: clamp(22px, 7vw, 56px);
+  }
+
+  .br-caption {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .br-count {
+    display: none;
+  }
+
+  .br-quotes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .br-cta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .br-cta-gem {
+    order: -1;
+    justify-self: start;
+    width: clamp(150px, 42vw, 240px);
+  }
+}
+
+@media (max-width: 640px) {
+  .br-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .br-grades {
+    gap: 12px;
+  }
+
+  .br-steps button {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .br-in,
+  .br-canvas,
+  .br-btn,
+  .br-btn::before,
+  .br-card-media img,
+  .br-card-media::after {
+    transition: none;
+  }
+
+  .br-now,
+  .br-cover img.is-active,
+  .br-cover-sheen {
+    animation: none;
+  }
+}

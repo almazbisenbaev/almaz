@@ -15,9 +15,12 @@ import { legacyRedirect } from './src/app/razrabotka-saitov-kazakhstan/routing.m
  *   style-src    Same shape: `experimental.inlineCss` emits the route CSS as an
  *                inline <style>, and several components set `style={{...}}`.
  *   img-src      data:/blob: cover next/image placeholders; the Google hosts
- *                cover the analytics collection pixel.
+ *                cover the analytics collection pixel (GA falls back to it
+ *                when fetch/sendBeacon fail).
  *   connect-src  The GA4 beacon endpoints, including the regional
  *                (region1.google-analytics.com) and server-side variants.
+ *                www.google.com takes the second `/g/collect` hit GA4 sends
+ *                when Google Signals is on; without it that hit is blocked.
  *   font-src     next/font self-hosts Inter, so 'self' is enough.
  *   media-src    The portfolio .mp4/.webm clips, all served from /public.
  *
@@ -40,10 +43,10 @@ const contentSecurityPolicy = [
   "form-action 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' blob:" : ''} https://www.googletagmanager.com https://www.google-analytics.com`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com",
+  "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.google.com",
   "font-src 'self' data:",
   "media-src 'self'",
-  `connect-src 'self'${isDev ? ' ws: wss:' : ''} https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com`,
+  `connect-src 'self'${isDev ? ' ws: wss:' : ''} https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com`,
   "worker-src 'self' blob:",
   "manifest-src 'self'",
 ].join('; ');

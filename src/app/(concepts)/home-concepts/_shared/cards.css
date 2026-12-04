@@ -1,0 +1,481 @@
+/* The shared copy panel, tabs and top bar of the one-screen concepts.
+   A concept sets the --cc-* variables and places .cc-panel, .cc-nav, .cc-tabs. */
+
+.cc {
+  --cc-ink: #151515;
+  --cc-soft: rgba(21, 21, 21, 0.68);
+  --cc-line: rgba(21, 21, 21, 0.18);
+  --cc-accent: #ff4a1c;
+  --cc-accent-ink: #fff;
+  --cc-pill: #151515;
+  --cc-pill-ink: #fff;
+  --cc-display: inherit;
+  --cc-display-weight: 700;
+  color: var(--cc-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cc,
+.cc :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+.cc :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cc :where(button) {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cc :where(h1, h2, p, ul, ol, dl, dd, blockquote) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cc :focus-visible {
+  outline: 2.5px solid var(--cc-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- top bar and tabs ---------- */
+.cc-nav {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cc-logo {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--cc-display);
+  font-size: 26px;
+  font-weight: var(--cc-display-weight);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.cc-tabs {
+  position: absolute;
+  z-index: 6;
+}
+
+.cc-tabs ol {
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--cc-line);
+  border-radius: 999px;
+}
+
+.cc-tabs button {
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--cc-soft);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background 0.15s, color 0.15s;
+}
+
+.cc-tabs button:hover {
+  color: var(--cc-ink);
+}
+
+.cc-tabs button[aria-current="page"] {
+  background: var(--cc-pill);
+  color: var(--cc-pill-ink);
+}
+
+/* ---------- buttons ---------- */
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-radius: 999px;
+  background: var(--cc-accent);
+  color: var(--cc-accent-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.2s;
+}
+
+.cc-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.cc-btn:active {
+  transform: scale(0.97);
+}
+
+.cc-btn-small {
+  padding: 12px 19px;
+  background: var(--cc-pill);
+  color: var(--cc-pill-ink);
+  font-size: 15px;
+}
+
+.cc-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 2px;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cc-more svg {
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cc-more:hover svg {
+  transform: translateX(4px);
+}
+
+.cc-round {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1.5px solid var(--cc-line);
+  border-radius: 50%;
+  background: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.cc-round:hover:not(:disabled) {
+  border-color: var(--cc-pill);
+  background: var(--cc-pill);
+  color: var(--cc-pill-ink);
+}
+
+.cc-round:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.cc-round:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ---------- the cards ---------- */
+.cc-panel {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+}
+
+.cc-card {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.cc-card[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.45s ease 0.25s, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s, visibility 0s;
+}
+
+.cc-eyebrow {
+  margin-bottom: 14px;
+  color: var(--cc-accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cc-card h1,
+.cc-card h2 {
+  font-family: var(--cc-display);
+  font-weight: var(--cc-display-weight);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.cc-card h1 {
+  font-size: clamp(30px, 3.3vw, 50px);
+}
+
+.cc-card h2 {
+  font-size: clamp(30px, 3.1vw, 46px);
+}
+
+.cc-nowrap {
+  white-space: nowrap;
+}
+
+.cc-lead {
+  max-width: 40ch;
+  color: var(--cc-soft);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.cc-note {
+  margin-top: 14px;
+  color: var(--cc-soft);
+  font-size: 14px;
+}
+
+.cc-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 34px;
+  margin-top: 22px;
+}
+
+.cc-stats dt {
+  font-family: var(--cc-display);
+  font-size: 30px;
+  font-weight: var(--cc-display-weight);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.cc-stats dd {
+  margin-top: 6px;
+  color: var(--cc-soft);
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+
+.cc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  align-items: center;
+  margin-top: 26px;
+}
+
+.cc-work a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background 0.15s, color 0.15s;
+}
+
+.cc-work-arrow {
+  flex: none;
+  opacity: 0;
+}
+
+.cc-work a[aria-current="true"] {
+  background: var(--cc-pill);
+  color: var(--cc-pill-ink);
+}
+
+.cc-work a[aria-current="true"] .cc-work-arrow {
+  opacity: 1;
+}
+
+.cc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.cc-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px 9px 12px;
+  border: 1.5px solid var(--cc-line);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.cc-chips i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.cc-quote p {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.cc-quote footer {
+  margin-top: 14px;
+  color: var(--cc-soft);
+  font-size: 15px;
+}
+
+.cc-quote a,
+.cc-channels a {
+  text-decoration: underline;
+  text-decoration-color: var(--cc-line);
+  text-underline-offset: 4px;
+}
+
+.cc-quote a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cc-quote a:hover,
+.cc-channels a:hover {
+  text-decoration-color: var(--cc-accent);
+}
+
+.cc-quote-nav {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cc-foot {
+  margin-top: 20px;
+  color: var(--cc-soft);
+  font-size: 13px;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 900px) {
+  .cc-logo {
+    font-size: 24px;
+  }
+
+  .cc-tabs button {
+    padding: 9px 10px;
+    font-size: 13.5px;
+  }
+
+  .cc-eyebrow {
+    margin-bottom: 9px;
+    font-size: 12px;
+  }
+
+  .cc-card h1,
+  .cc-card h2 {
+    font-size: clamp(26px, 7.4vw, 34px);
+  }
+
+  .cc-lead {
+    font-size: 16px;
+  }
+
+  .cc-stats {
+    gap: 10px 22px;
+    margin-top: 16px;
+  }
+
+  .cc-stats dt {
+    font-size: 25px;
+  }
+
+  .cc-stats dd {
+    font-size: 12.5px;
+  }
+
+  .cc-actions {
+    margin-top: 18px;
+  }
+
+  .cc-btn {
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+
+  .cc-btn-small {
+    padding: 11px 16px;
+    font-size: 15px;
+  }
+
+  .cc-work {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 8px;
+  }
+
+  .cc-work a {
+    padding: 9px 11px;
+    font-size: 15.5px;
+  }
+
+  .cc-work-arrow {
+    display: none;
+  }
+
+  .cc-chips {
+    gap: 7px;
+    margin-top: 14px;
+  }
+
+  .cc-chips li {
+    padding: 7px 11px 7px 9px;
+    font-size: 13.5px;
+  }
+
+  .cc-quote p {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .cc-quote-nav {
+    margin-top: 12px;
+  }
+
+  .cc-channels {
+    margin-top: 16px;
+  }
+
+  .cc-foot {
+    margin-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-card,
+  .cc-card[data-active="true"],
+  .cc-btn,
+  .cc-more svg {
+    transition: none;
+  }
+}

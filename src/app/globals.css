@@ -118,6 +118,37 @@ body {
   }
 }
 
+/* The diamond in the footer's bottom-right corner (components/diamond). The
+   box is where the stone rests; its canvas reaches past the box and down past
+   the footer's bottom edge, where the footer's overflow clips it, so the
+   stone can rise up out of that edge. */
+.footer-gem {
+  position: absolute;
+  right: 20px;
+  bottom: 40px;
+  width: clamp(160px, 21vw, 300px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.footer-gem canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .footer-gem {
+    bottom: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-gem {
+    width: 100px;
+  }
+}
+
 html.lenis,
 html.lenis body {
   height: auto;

@@ -1,0 +1,684 @@
+/* Concept F — Pop-Up. A blue table, a paper book, and the copy beside it. */
+
+html:has(.pu) {
+  background: #2743c4;
+  overscroll-behavior: none;
+}
+
+.pu {
+  --blue: #2743c4;
+  --cream: #f6efe1;
+  --navy: #161b3d;
+  --mustard: #f5b82e;
+  --tomato: #f0563a;
+  --soft: rgba(246, 239, 225, 0.78);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(110% 90% at 70% 46%, #3757e0 0%, #2743c4 52%, #1d349f 100%);
+  color: var(--cream);
+  font-family: var(--pu-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pu *,
+.pu *::before,
+.pu *::after {
+  box-sizing: border-box;
+}
+
+.pu a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pu button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pu h1,
+.pu h2,
+.pu p,
+.pu ul,
+.pu ol,
+.pu dl,
+.pu dd,
+.pu blockquote {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pu :focus-visible {
+  outline: 2.5px solid var(--mustard);
+  outline-offset: 3px;
+}
+
+.pu-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.pu.is-ready .pu-canvas {
+  opacity: 1;
+}
+
+/* The rectangle the open book is fitted into. Dragging in it turns a page. */
+.pu-stage {
+  position: absolute;
+  top: 96px;
+  right: 3vw;
+  bottom: 118px;
+  left: 43%;
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pu.is-dragging,
+.pu.is-dragging .pu-stage {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* ---------- top bar ---------- */
+.pu-nav {
+  position: absolute;
+  top: 22px;
+  right: 3vw;
+  left: 5vw;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pu-logo {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--pu-display), Georgia, serif !important;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.pu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-radius: 999px;
+  background: var(--mustard);
+  color: var(--navy) !important;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.2s;
+}
+
+.pu-btn:hover {
+  background: #ffc947;
+  transform: translateY(-2px);
+}
+
+.pu-btn:active {
+  transform: scale(0.97);
+}
+
+.pu-btn-small {
+  padding: 12px 19px;
+  background: var(--cream);
+  font-size: 15px;
+}
+
+.pu-btn-small:hover {
+  background: #fff;
+}
+
+/* ---------- the copy ---------- */
+.pu-panel {
+  position: absolute;
+  top: 96px;
+  bottom: 60px;
+  left: 5vw;
+  z-index: 3;
+  display: grid;
+  align-items: center;
+  width: min(440px, 34vw);
+}
+
+.pu-card {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0.22s;
+}
+
+.pu-card[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.45s ease 0.28s, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.28s, visibility 0s;
+}
+
+.pu-eyebrow {
+  margin-bottom: 16px !important;
+  color: var(--mustard);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pu h1,
+.pu h2 {
+  font-family: var(--pu-display), Georgia, serif;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.pu h1 {
+  font-size: clamp(34px, 3.5vw, 52px);
+}
+
+.pu-nowrap {
+  white-space: nowrap;
+}
+
+.pu h2 {
+  font-size: clamp(32px, 3.2vw, 46px);
+}
+
+.pu-lead {
+  margin-top: 18px !important;
+  max-width: 34ch;
+  color: var(--soft);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.pu-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 30px !important;
+}
+
+.pu-stats dt {
+  font-family: var(--pu-display), Georgia, serif;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--mustard);
+}
+
+.pu-stats dd {
+  margin-top: 8px;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.pu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.pu-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 2px;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.pu-more svg {
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.pu-more:hover svg {
+  transform: translateX(4px);
+}
+
+/* work */
+.pu-work {
+  margin-top: 22px !important;
+}
+
+.pu-work a {
+  display: grid;
+  grid-template-columns: 1fr auto 18px;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 14px;
+  margin: 0 -14px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background 0.15s, color 0.15s;
+}
+
+.pu-work-year {
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.pu-work-arrow {
+  opacity: 0;
+}
+
+.pu-work a[aria-current="true"] {
+  background: var(--cream);
+  color: var(--navy);
+}
+
+.pu-work a[aria-current="true"] .pu-work-year {
+  color: rgba(22, 27, 61, 0.7);
+}
+
+.pu-work a[aria-current="true"] .pu-work-arrow {
+  opacity: 1;
+}
+
+.pu-note {
+  margin-top: 16px !important;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+/* stack */
+.pu-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 26px !important;
+}
+
+.pu-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px 9px 12px;
+  border: 1.5px solid rgba(246, 239, 225, 0.3);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pu-chips i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+/* reviews */
+.pu-quote {
+  margin-top: 22px !important;
+}
+
+.pu-quote p {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.pu-quote footer {
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.pu-quote a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(246, 239, 225, 0.4) !important;
+  text-underline-offset: 4px;
+}
+
+.pu-quote a:hover {
+  color: var(--cream);
+}
+
+.pu-quote-nav {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pu-quote-nav button,
+.pu-turn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1.5px solid rgba(246, 239, 225, 0.4);
+  border-radius: 50%;
+  background: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.pu-quote-nav button:hover,
+.pu-turn:hover:not(:disabled) {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--navy);
+}
+
+.pu-quote-nav button:active,
+.pu-turn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* contact */
+.pu-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 28px !important;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pu-channels a {
+  text-decoration: underline !important;
+  text-decoration-color: rgba(246, 239, 225, 0.4) !important;
+  text-underline-offset: 4px;
+}
+
+.pu-channels a:hover {
+  text-decoration-color: var(--mustard) !important;
+}
+
+.pu-foot {
+  margin-top: 26px !important;
+  color: rgba(246, 239, 225, 0.6);
+  font-size: 13px;
+}
+
+/* ---------- pages ---------- */
+.pu-pager {
+  position: absolute;
+  right: 3vw;
+  bottom: 34px;
+  left: 43%;
+  z-index: 4;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.pu-pager ol {
+  display: flex;
+  gap: 2px;
+}
+
+.pu-pager ol button {
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background 0.15s, color 0.15s;
+}
+
+.pu-pager ol button:hover {
+  color: var(--cream);
+}
+
+.pu-pager ol button[aria-current="page"] {
+  background: var(--cream);
+  color: var(--navy);
+}
+
+.pu-turn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pu-hint {
+  position: absolute;
+  right: 3vw;
+  bottom: 88px;
+  left: 43%;
+  z-index: 3;
+  color: rgba(246, 239, 225, 0.72);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.pu-hint.is-gone {
+  opacity: 0;
+}
+
+/* ---------- without WebGL: just the page ---------- */
+.pu-nogl {
+  overflow: auto;
+}
+
+.pu-nogl .pu-stage,
+.pu-nogl .pu-canvas {
+  display: none;
+}
+
+.pu-nogl .pu-panel {
+  position: static;
+  display: block;
+  width: min(560px, 90vw);
+  margin: 0 auto;
+  padding: 110px 0 60px;
+}
+
+.pu-nogl .pu-card {
+  transform: none;
+  margin-bottom: 72px;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 900px) {
+  .pu-nav {
+    top: 14px;
+    right: 18px;
+    left: 20px;
+  }
+
+  .pu-logo {
+    font-size: 26px;
+  }
+
+  .pu-stage {
+    top: 62px;
+    right: 6px;
+    bottom: auto;
+    left: 6px;
+    height: 38vh;
+  }
+
+  /* The side padding leaves room for the picked project's pill to overhang. */
+  .pu-panel {
+    top: calc(62px + 38vh + 4px);
+    right: 9px;
+    bottom: 76px;
+    left: 9px;
+    align-items: start;
+    width: auto;
+    padding: 0 11px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .pu-eyebrow {
+    margin-bottom: 10px !important;
+    font-size: 12px;
+  }
+
+  .pu h1,
+  .pu h2 {
+    font-size: clamp(26px, 7.4vw, 34px);
+  }
+
+  .pu-lead {
+    margin-top: 12px !important;
+    font-size: 16px;
+  }
+
+  .pu-stats {
+    gap: 12px;
+    margin-top: 18px !important;
+  }
+
+  .pu-stats dt {
+    font-size: 26px;
+  }
+
+  .pu-stats dd {
+    margin-top: 5px;
+    font-size: 12.5px;
+  }
+
+  .pu-actions {
+    margin-top: 20px;
+  }
+
+  .pu-btn {
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+
+  .pu-btn-small {
+    padding: 11px 16px;
+    font-size: 15px;
+  }
+
+  .pu-work {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 10px;
+    margin-top: 14px !important;
+  }
+
+  .pu-work a {
+    grid-template-columns: 1fr;
+    padding: 9px 11px;
+    margin: 0 -11px 0 -11px;
+    font-size: 15.5px;
+  }
+
+  .pu-work li:nth-child(even) a {
+    margin: 0;
+  }
+
+  .pu-work-year,
+  .pu-work-arrow {
+    display: none;
+  }
+
+  .pu-note {
+    margin-top: 10px !important;
+    font-size: 13px;
+  }
+
+  .pu-chips {
+    gap: 7px;
+    margin-top: 16px !important;
+  }
+
+  .pu-chips li {
+    padding: 7px 11px 7px 9px;
+    font-size: 13.5px;
+  }
+
+  .pu-quote {
+    margin-top: 14px !important;
+  }
+
+  .pu-quote p {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .pu-quote footer {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .pu-quote-nav {
+    margin-top: 14px;
+  }
+
+  .pu-quote-nav button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .pu-channels {
+    margin-top: 18px !important;
+  }
+
+  .pu-foot {
+    margin-top: 16px !important;
+  }
+
+  .pu-pager {
+    right: 8px;
+    bottom: 16px;
+    left: 8px;
+    gap: 6px;
+  }
+
+  .pu-pager ol button {
+    padding: 9px 9px;
+    font-size: 13.5px;
+  }
+
+  .pu-turn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pu-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pu-canvas,
+  .pu-card,
+  .pu-card[data-active="true"],
+  .pu-btn,
+  .pu-more svg {
+    transition: none;
+  }
+}

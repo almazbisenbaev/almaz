@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Separator } from "@/components/ui/separator";
 import ArrowUpRight from "@/components/icons/arrow-up-right";
+import Diamond from "@/components/diamond/diamond";
 import { PROFILES } from "@/lib/site";
 
 const TELEGRAM_HANDLE = "@almazbisenbaev";
@@ -56,6 +57,8 @@ export default function Footer() {
             WordPress &amp; WooCommerce development
           </Link>
         </nav>
+
+        <Diamond />
 
       </div>
     </footer>
