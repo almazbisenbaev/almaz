@@ -1,0 +1,968 @@
+/* Concept M — Chat. Every class is prefixed `ch-`. Phone first. */
+
+.ch-root {
+  --ch-ink: #0a0a0a;
+  --ch-text: #171717;
+  --ch-soft: #3f3a35;
+  --ch-muted: #6b665f;
+  --ch-line: rgba(23, 18, 12, 0.08);
+  --ch-cream: #fffaf5;
+  --ch-crimson: #dc143c;
+  --ch-r: 22px;          /* bubble corner */
+  --ch-r-in: 7px;        /* the corner that points at the sender, and joined corners */
+  --ch-avatar: 30px;
+  --ch-dock-h: 118px;    /* the phone bar, for anything that has to clear it */
+  --ch-shadow: 0 1px 1px rgba(60, 38, 18, 0.05), 0 2px 6px -2px rgba(60, 38, 18, 0.1);
+  --ch-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ch-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color: var(--ch-text);
+}
+
+:where(.ch-root) :where(h1, h2, h3, p, ul, blockquote) { margin: 0; }
+:where(.ch-root) :where(ul) { padding: 0; list-style: none; }
+
+/* The site removes outlines everywhere, so focus is drawn with a ring. */
+.ch-root :is(a, button):focus-visible {
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px var(--ch-cream), 0 0 0 4px var(--ch-ink);
+}
+.ch-root .ch-cta :is(a, button):focus-visible {
+  box-shadow: 0 0 0 2px var(--ch-ink), 0 0 0 4px #fff;
+}
+
+/* ---------------------------------------------------------------- layout */
+
+.ch-panel { display: none; }
+
+.ch-main {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+/* ------------------------------------------------------------------ hero */
+
+.ch-hero { padding: 28px 0 0; }
+
+.ch-me { position: relative; flex: none; }
+
+.ch-me-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ch-hero-me {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 26px;
+}
+
+/* The live "Available" badge, its dot on the photo's rim at 45 degrees. */
+.ch-badge {
+  --h: 28px;
+  position: absolute;
+  top: calc(14.64% - var(--h) / 2);
+  left: calc(85.36% - var(--h) / 2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--h);
+  padding: 0 12px 0 calc((var(--h) - 10px) / 2);
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #111;
+  white-space: nowrap;
+  transform-origin: calc(var(--h) / 2) 50%;
+}
+
+.ch-badge-dot {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.ch-badge-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.ch-title {
+  font-size: clamp(36px, 10.6vw, 48px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: var(--title-tracking);
+  color: var(--ch-ink);
+  text-wrap: balance;
+}
+
+.ch-w { display: inline-block; }
+
+.ch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.ch-actions .button { padding-inline: 24px; height: 52px; }
+.ch-btn-arrow { height: 0.7em; }
+
+/* ---------------------------------------------------------------- thread */
+
+.ch-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  padding: 56px 0 40px;
+}
+
+.ch-section { scroll-margin-top: 16px; }
+
+/* The visitor: black bubbles on the right. They are the section headings. */
+.ch-out {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+  padding-left: 48px;
+}
+
+.ch-prompt {
+  max-width: 100%;
+  padding: 12px 18px 13px;
+  border-radius: var(--ch-r) var(--ch-r) var(--ch-r-in) var(--ch-r);
+  background: var(--ch-ink);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.022em;
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Almaz: a column of messages beside his avatar. */
+.ch-group {
+  display: grid;
+  grid-template-columns: var(--ch-avatar) minmax(0, 1fr);
+  column-gap: 8px;
+  padding-right: 20px;
+}
+
+.ch-group-side {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Rides along the bottom of the screen while its turn is being read. */
+.ch-group-avatar {
+  position: sticky;
+  bottom: calc(var(--ch-dock-h) + 14px + env(safe-area-inset-bottom));
+  display: block;
+  width: var(--ch-avatar);
+  height: var(--ch-avatar);
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--ch-cream);
+}
+
+.ch-group-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.ch-group-body {
+  grid-area: 1 / 2;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+/* Three dots where the first message is about to land. */
+.ch-typing {
+  grid-area: 1 / 2;
+  align-self: start;
+  justify-self: start;
+  z-index: 2;
+  display: flex;
+  gap: 5px;
+  padding: 16px 17px;
+  border-radius: var(--ch-r) var(--ch-r) var(--ch-r) var(--ch-r-in);
+  background: #fff;
+  box-shadow: var(--ch-shadow);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ch-typing i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a8a199;
+  animation: ch-dot 1s ease-in-out infinite;
+}
+
+.ch-typing i:nth-child(2) { animation-delay: 0.15s; }
+.ch-typing i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes ch-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Corners: round everywhere except the side facing the avatar, where
+   messages of one turn join up. */
+.ch-msg {
+  --tl: var(--ch-r);
+  --tr: var(--ch-r);
+  --br: var(--ch-r);
+  --bl: var(--ch-r-in);
+  border-radius: var(--tl) var(--tr) var(--br) var(--bl);
+}
+
+.ch-msg + .ch-msg { --tl: var(--ch-r-in); }
+
+.ch-bubble {
+  max-width: min(100%, 520px);
+  padding: 10px 15px 11px;
+  background: #fff;
+  box-shadow: var(--ch-shadow);
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: -0.011em;
+  text-wrap: pretty;
+}
+
+.ch-lead {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  padding: 12px 16px 13px;
+}
+
+/* Stats: three tiles sent as one message. */
+.ch-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 0;
+}
+
+.ch-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 12px 13px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: var(--ch-shadow);
+}
+
+.ch-tile:first-child { border-top-left-radius: var(--tl); border-bottom-left-radius: var(--bl); }
+.ch-tile:last-child { border-top-right-radius: var(--tr); border-bottom-right-radius: var(--br); }
+
+.ch-tile strong {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: var(--title-tracking);
+  color: var(--ch-ink);
+}
+
+.ch-tile span {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ch-muted);
+}
+
+/* Tools: the live pastel chips, wrapped into a message. */
+.ch-tools { padding: 8px; }
+
+.ch-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.ch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34em;
+  padding: 7px 11px 8px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.ch-chip-icon { display: block; width: 1em; height: 1em; flex: none; }
+
+/* ------------------------------------------------------------------ work */
+
+.ch-year { position: relative; }
+.ch-year + .ch-year { margin-top: 20px; }
+
+/* The year floats at the top while its projects pass, like a chat's date. */
+.ch-day {
+  position: sticky;
+  top: 12px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 14px;
+  pointer-events: none;
+}
+
+.ch-day-pill {
+  padding: 5px 12px 6px;
+  border-radius: 99px;
+  background: rgba(255, 250, 245, 0.94);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: 0 0 0 1px var(--ch-line), 0 4px 12px -6px rgba(60, 38, 18, 0.2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: #57534e;
+}
+
+/* A project as a link preview. The link's ::after covers the card. */
+.ch-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  padding: 4px;
+  background: #fff;
+  box-shadow: var(--ch-shadow);
+}
+
+.ch-card-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: max(5px, calc(var(--tl) - 4px)) calc(var(--tr) - 4px) 14px 14px;
+  isolation: isolate;
+}
+
+.ch-media-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.ch-card--album .ch-card-media { aspect-ratio: auto; background: #fff !important; }
+
+.ch-album {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.ch-album-main { grid-column: 1 / -1; aspect-ratio: 16 / 10; height: auto; }
+.ch-album-thumb { aspect-ratio: 1; height: auto; }
+
+.ch-card-frame { position: relative; }
+.ch-video { position: absolute; inset: 0; }
+
+.ch-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.ch-video[data-ready] video { opacity: 1; }
+
+.ch-video-toggle {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  /* Above the card link's cover. */
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.58);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s var(--ch-out), background-color 0.2s;
+}
+
+.ch-video-toggle::before { content: ""; position: absolute; inset: -6px; }
+.ch-video-toggle svg { width: 14px; height: 14px; fill: currentColor; stroke-width: 0; }
+.ch-video-toggle:active { transform: scale(0.92); }
+
+.ch-card-body { padding: 13px 12px 4px; }
+
+.ch-card-label {
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ch-muted);
+}
+
+.ch-card-name {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: var(--title-tracking);
+  color: var(--ch-ink);
+}
+
+.ch-card-skills {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ch-soft);
+}
+
+.ch-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ch-muted);
+}
+
+.ch-card-credit {
+  position: relative;
+  z-index: 2;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 0, 0, 0.25);
+  text-underline-offset: 3px;
+}
+
+.ch-card-credit:hover { color: var(--ch-text); }
+
+.ch-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  margin-top: 10px;
+  border-radius: 14px 14px calc(var(--br) - 4px) calc(var(--bl) - 4px + 2px);
+  background: #f5f0ea;
+  color: var(--ch-ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s;
+}
+
+.ch-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.ch-card-arrow { width: auto; height: 0.75em; }
+.ch-card-link svg.lucide { width: 16px; height: 16px; }
+
+/* ---------------------------------------------------------------- reviews */
+
+.ch-fwd-msg {
+  padding: 12px 16px 4px;
+}
+
+.ch-fwd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ch-crimson);
+}
+
+.ch-fwd strong { font-weight: 650; }
+.ch-fwd-icon { width: 14px; height: 14px; flex: none; }
+
+.ch-quote p {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  color: var(--ch-text);
+  text-wrap: pretty;
+}
+
+.ch-quote--big p {
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+}
+
+.ch-quote p[data-folded] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+.ch-quote p { overflow: hidden; }
+
+.ch-fwd-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+
+.ch-more,
+.ch-fwd-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ch-more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ch-ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 0, 0, 0.25);
+  text-underline-offset: 4px;
+}
+
+.ch-fwd-link { color: var(--ch-muted); margin-left: auto; }
+.ch-fwd-link:hover { color: var(--ch-ink); }
+.ch-fwd-arrow { height: 9px; }
+
+/* ----------------------------------------------------------------- start */
+
+/* The live closing card, as a black message. */
+.ch-cta {
+  width: 100%;
+  max-width: 520px;
+  padding: 5px;
+  background: var(--ch-ink);
+  color: #fff;
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.55);
+}
+
+.ch-cta-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: max(4px, calc(var(--tl) - 5px)) calc(var(--tr) - 5px) 16px 16px;
+  background: #171717;
+}
+
+.ch-cta-img { object-fit: cover; object-position: 50% 12%; }
+
+.ch-cta-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.7), transparent 45%);
+}
+
+.ch-cta-copy { padding: 18px 15px 0; }
+
+.ch-cta-title {
+  font-size: clamp(32px, 9vw, 44px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: var(--title-tracking);
+  color: #fff;
+  text-wrap: balance;
+}
+
+.ch-cta-desc {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #d4d4d4;
+  text-wrap: pretty;
+}
+
+/* A bot keyboard: equal keys, the long one on its own row. */
+.ch-keyboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 20px 0 0;
+}
+
+.ch-keyboard .button {
+  width: 100%;
+  height: 52px;
+  padding: 0 12px;
+  gap: 8px;
+}
+
+.ch-keyboard .button:last-child { grid-column: 1 / -1; }
+.ch-keyboard .button:nth-child(1) { border-radius: 16px 8px 8px 16px; }
+.ch-keyboard .button:nth-child(2) { border-radius: 8px 16px 16px 8px; }
+.ch-keyboard .button:nth-child(3) {
+  border-radius: 8px 8px calc(var(--br) - 5px) max(4px, calc(var(--bl) - 5px));
+}
+
+/* ------------------------------------------------------------------ dock */
+
+.ch-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 0 8px calc(8px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  transition: transform 0.55s var(--ch-spring), opacity 0.3s ease;
+}
+
+.ch-dock-inner {
+  max-width: 560px;
+  margin-inline: auto;
+  padding: 8px;
+  border-radius: 28px;
+  background: rgba(255, 250, 245, 0.84);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 0 0 1px rgba(23, 18, 12, 0.07), 0 18px 40px -16px rgba(60, 38, 18, 0.35);
+  pointer-events: auto;
+}
+
+.ch-replies {
+  display: flex;
+  gap: 6px;
+  padding: 0 0 8px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ch-replies::-webkit-scrollbar { display: none; }
+
+.ch-reply {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(23, 18, 12, 0.1);
+  color: var(--ch-text);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color 0.25s, color 0.25s, transform 0.2s var(--ch-out);
+}
+
+/* 44 px tall to a thumb, 34 px to the eye. */
+.ch-reply::before { content: ""; position: absolute; inset: -5px -3px; }
+
+.ch-reply[aria-current="true"] {
+  background: var(--ch-ink);
+  box-shadow: none;
+  color: #fff;
+}
+
+.ch-compose { display: flex; gap: 8px; }
+
+.ch-composer {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 48px;
+  padding: 0 6px 0 18px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(23, 18, 12, 0.1);
+  color: var(--ch-muted);
+  font-size: 16px;
+  letter-spacing: -0.012em;
+  transition: transform 0.2s var(--ch-out);
+}
+
+.ch-composer-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ch-send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ch-ink);
+  color: #fff;
+}
+
+.ch-send svg { width: 17px; height: 17px; }
+
+.ch-wa {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(23, 18, 12, 0.1);
+  color: #128c4a;
+  transition: transform 0.2s var(--ch-out);
+}
+
+.ch-wa-icon { width: 23px; height: 23px; }
+
+.ch-reply:active,
+.ch-composer:active,
+.ch-wa:active { transform: scale(0.96); }
+
+/* Hidden until the script decides; without scripts it simply stays put. */
+@media (scripting: enabled) {
+  .ch-dock:not([data-visible="true"]) {
+    transform: translateY(calc(100% + 24px));
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------- press and hover */
+
+/* Transitions only once a message has arrived, so they never fight GSAP. */
+.ch-card:not(.ch-pending) { transition: transform 0.3s var(--ch-out), box-shadow 0.3s var(--ch-out); }
+.ch-card .ch-media-img { transition: transform 0.6s var(--ch-out); }
+.ch-card:has(.ch-card-link:active) { transform: scale(0.98); }
+.ch-actions .button:active,
+.ch-keyboard .button:active { transform: scale(0.97); }
+
+@media (hover: hover) {
+  .ch-card:hover { transform: translateY(-2px); box-shadow: 0 2px 2px rgba(60, 38, 18, 0.04), 0 16px 32px -16px rgba(60, 38, 18, 0.28); }
+  .ch-card:hover .ch-card-media .ch-media-img { transform: scale(1.03); }
+  .ch-card:hover .ch-card-link { background: #ede6de; }
+  .ch-reply:not([aria-current="true"]):hover { background: #f5f0ea; }
+  .ch-video-toggle:hover { background: rgba(10, 10, 10, 0.75); }
+}
+
+/* -------------------------------------------------------- entrances */
+
+/* Waiting messages stay hidden only while scripts can bring them in. If
+   the script never arms, the safety reveal shows them after 5 s. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .ch-pending { opacity: 0; animation: ch-safety 1ms linear 5s forwards; }
+}
+
+.ch-armed .ch-pending { opacity: 0; animation: none; }
+
+@keyframes ch-safety { to { opacity: 1; } }
+
+/* The hero enters on the first paint, before any script has loaded. */
+@media (prefers-reduced-motion: no-preference) {
+  .ch-hero-me { animation: ch-pop 0.9s var(--ch-spring) 0.05s both; }
+  .ch-hero-me .ch-badge { animation: ch-pop 0.6s var(--ch-spring) 0.55s both; }
+  .ch-w { animation: ch-rise 1s var(--ch-out) calc(0.12s + var(--i) * 0.05s) both; }
+  .ch-hero .ch-actions { animation: ch-up 0.9s var(--ch-out) 0.5s both; }
+  .ch-panel-card { animation: ch-up 0.9s var(--ch-out) 0.1s both; }
+  .ch-badge-dot::after { animation: ch-pulse 2s ease-out 2.1s infinite; }
+}
+
+@keyframes ch-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes ch-rise { from { opacity: 0; transform: translateY(0.42em); } }
+@keyframes ch-up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes ch-pulse {
+  0% { opacity: 0.7; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(2.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-dock { transition: opacity 0.2s ease; }
+  .ch-dock:not([data-visible="true"]) { transform: none; }
+  .ch-card:hover,
+  .ch-card:has(.ch-card-link:active),
+  .ch-card:hover .ch-card-media .ch-media-img { transform: none; }
+  .ch-typing { display: none; }
+}
+
+/* ---------------------------------------------------------------- sizes */
+
+@media (max-width: 374px) {
+  .ch-root { --ch-r: 20px; }
+  .ch-group { padding-right: 8px; }
+  .ch-out { padding-left: 32px; }
+  .ch-tile { padding: 12px 9px; }
+  .ch-tile strong { font-size: 26px; }
+  .ch-tile span { font-size: 12px; }
+  .ch-chip { font-size: 14px; padding: 6px 10px 7px; }
+  .ch-actions .button { padding-inline: 20px; }
+}
+
+@media (min-width: 640px) {
+  .ch-root { --ch-avatar: 34px; }
+  .ch-hero { padding-top: 48px; }
+  .ch-hero-me { width: 120px; height: 120px; margin-bottom: 32px; }
+  .ch-badge { --h: 30px; font-size: 14px; gap: 12px; }
+  .ch-title { font-size: 76px; }
+  .ch-actions { margin-top: 36px; }
+  .ch-thread { gap: 80px; padding-top: 80px; }
+  .ch-group { padding-right: 64px; }
+  .ch-out { padding-left: 96px; }
+  .ch-prompt { font-size: 20px; padding: 13px 20px 14px; }
+  .ch-group-body { gap: 6px; }
+  .ch-tile { padding: 18px 16px 16px; }
+  .ch-tile strong { font-size: 36px; }
+  .ch-card { max-width: 520px; }
+  .ch-card-body { padding: 16px 16px 4px; }
+  .ch-card-name { font-size: 28px; }
+  .ch-cta-copy { padding: 24px 22px 0; }
+  .ch-keyboard { padding: 24px 0 0; }
+  .ch-fwd-msg { padding: 14px 20px 4px; }
+  .ch-quote--big p { font-size: 24px; }
+}
+
+/* Desktop: the profile panel holds the actions; the thread sits in the
+   remaining space, and the phone bar is not needed. */
+@media (min-width: 1024px) {
+  .ch-root { --ch-dock-h: 0px; }
+  .ch-dock { display: none; }
+
+  .ch-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .ch-panel {
+    display: block;
+    position: sticky;
+    top: 24px;
+    padding-top: 24px;
+  }
+
+  .ch-main { max-width: 680px; }
+  .ch-hero { padding-top: 40px; }
+  .ch-hero-me, .ch-hero .ch-actions { display: none; }
+  .ch-title { font-size: clamp(64px, 6vw, 84px); line-height: 1; }
+  .ch-thread { padding-top: 72px; padding-bottom: 96px; }
+  .ch-group { padding-right: 40px; }
+  .ch-group-avatar { bottom: 20px; }
+
+  .ch-panel-card {
+    padding: 24px;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: var(--ch-shadow);
+  }
+
+  .ch-panel-me { width: 84px; height: 84px; }
+  .ch-panel-me .ch-badge { --h: 26px; font-size: 12px; gap: 8px; padding-right: 10px; }
+
+  .ch-panel-name {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: var(--title-tracking);
+    color: var(--ch-ink);
+  }
+
+  .ch-panel-role { margin-top: 4px; font-size: 15px; color: var(--ch-muted); }
+
+  .ch-panel-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+    padding: 16px 0;
+    border-block: 1px solid var(--ch-line);
+  }
+
+  .ch-panel-stats li { display: flex; flex-direction: column; gap: 5px; }
+
+  .ch-panel-stats strong {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: var(--title-tracking);
+    color: var(--ch-ink);
+  }
+
+  .ch-panel-stats span { font-size: 12px; line-height: 1.3; color: var(--ch-muted); }
+
+  .ch-panel .ch-actions { display: grid; gap: 8px; margin-top: 20px; }
+  .ch-panel .ch-actions .button { width: 100%; height: 48px; }
+
+  .ch-panel-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .ch-panel-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    color: var(--ch-soft);
+    transition: color 0.2s;
+  }
+
+  .ch-panel-links a:hover { color: var(--ch-ink); }
+  .ch-panel-arrow { height: 8px; }
+
+  .ch-card { max-width: 600px; }
+  .ch-cta { max-width: 600px; }
+  .ch-cta-photo { aspect-ratio: 16 / 10; }
+}
+
+@media (min-width: 1280px) {
+  .ch-layout { grid-template-columns: 330px minmax(0, 1fr); column-gap: 64px; }
+  .ch-panel-card { padding: 28px; }
+}

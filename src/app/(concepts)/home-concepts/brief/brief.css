@@ -1,0 +1,660 @@
+/* Concept O — Brief. Every class is prefixed bf-. The hero reuses the live
+   .intro-* rules from globals.css; everything else is local. */
+
+.bf-root {
+  --bf-ink: #0a0a0a;
+  --bf-muted: #686662;
+  --bf-line: rgba(0, 0, 0, 0.08);
+  --bf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --bf-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* The tint of the current choice: WordPress blue, WooCommerce purple,
+     Supabase green, the same pastel family as the tool chips. */
+  --bf-tint: rgba(0, 0, 0, 0.06);
+  --bf-tint-ink: #000;
+  color: var(--bf-ink);
+}
+
+.bf-root[data-need="website"], .bf-choice[data-need="website"] { --bf-tint: #0671be1f; --bf-tint-ink: #1e6a8c; }
+.bf-root[data-need="store"], .bf-choice[data-need="store"] { --bf-tint: #7f54b31f; --bf-tint-ink: #6b3fa0; }
+.bf-root[data-need="app"], .bf-choice[data-need="app"] { --bf-tint: #3cc88b2b; --bf-tint-ink: #167350; }
+
+.bf-root :is(button, a) { -webkit-tap-highlight-color: transparent; }
+.bf-root button { font: inherit; cursor: pointer; }
+/* globals.css removes every outline with !important, as the live cover wall
+   works around too; keyboard users still need to see where they are. */
+.bf-root :is(button, a):focus-visible, .bf-dock:focus-visible { outline: 2px solid var(--bf-ink) !important; outline-offset: 3px; }
+.bf-root .bf-cta :is(button, a):focus-visible { outline-color: #fff !important; }
+
+.bf-eyebrow {
+  margin: 0;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #737373;
+}
+
+.bf-h2 {
+  margin: 16px 0 0;
+  font-size: clamp(48px, 7.6vw, 112px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: var(--title-tracking);
+}
+
+.bf-h2-md {
+  margin: 14px 0 0;
+  font-size: clamp(40px, 5.4vw, 76px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: var(--title-tracking);
+}
+
+/* ── Hero: the live intro, entering once ───────────────────────────── */
+
+.bf-hero .intro { padding-bottom: 40px; }
+@media (min-width: 768px) { .bf-hero .intro { padding-bottom: 64px; } }
+@media (min-width: 1200px) { .bf-hero .intro { padding-top: 120px; } }
+
+/* The live markup carries Tailwind's `relative` here; the badge is placed
+   in percentages of this box. */
+.bf-me { position: relative; }
+
+.bf-w { display: inline-block; }
+.bf-wi { display: inline-block; }
+
+@keyframes bf-rise { from { transform: translateY(118%); } }
+@keyframes bf-pop { from { opacity: 0; transform: scale(0.5); } }
+@keyframes bf-up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes bf-fade { from { opacity: 0; } }
+
+/* `backwards`, not `both`: once in, nothing holds a transform, so :active
+   presses and the Flip own the element again. */
+@media (prefers-reduced-motion: no-preference) {
+  .bf-w { clip-path: inset(-0.4em -0.3em -0.14em -0.3em); }
+  .bf-wi { animation: bf-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(0.12s + var(--i) * 0.055s); }
+  .bf-me { animation: bf-pop 0.9s var(--bf-spring) 0.18s backwards; }
+  .bf-me .intro-badge { animation: bf-pop 0.55s var(--bf-spring) 0.75s backwards; }
+  .bf-lead { animation: bf-up 0.9s var(--bf-ease) 0.42s backwards; }
+  .bf-actions { animation: bf-up 0.9s var(--bf-ease) 0.52s backwards; }
+  .bf-q { animation: bf-up 0.8s var(--bf-ease) 0.62s backwards; }
+  .bf-choice { animation: bf-up 0.8s var(--bf-ease) backwards; animation-delay: calc(0.68s + var(--i) * 0.07s); }
+  .bf-all { animation: bf-up 0.8s var(--bf-ease) 0.9s backwards; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-lead, .bf-actions, .bf-me, .bf-choices, .bf-all { animation: bf-fade 0.4s ease backwards; }
+}
+
+/* ── The chooser ───────────────────────────────────────────────────── */
+
+.bf-choose { padding: 8px 0 8px; }
+
+.bf-choose-grid {
+  display: grid;
+  grid-template-areas: "q" "cards" "all";
+  gap: 14px;
+}
+
+.bf-q { grid-area: q; }
+.bf-choices { grid-area: cards; display: grid; gap: 10px; }
+
+.bf-choice {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  margin: 0;
+  padding: 12px 18px 12px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--bf-ink);
+  text-align: left;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease,
+    box-shadow 0.35s ease, transform 0.18s var(--bf-ease);
+}
+
+.bf-choice-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--bf-tint);
+  color: var(--bf-tint-ink);
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+.bf-choice-icon svg { width: 24px; height: 24px; }
+.bf-choice-text { display: grid; gap: 3px; min-width: 0; }
+.bf-choice-title { font-size: 17px; font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; }
+.bf-choice-sub { font-size: 13px; line-height: 1.3; color: var(--bf-muted); transition: color 0.28s ease; }
+
+.bf-radio {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(0, 0, 0, 0.18);
+  border-radius: 50%;
+  color: var(--bf-ink);
+  transition: background-color 0.28s ease, border-color 0.28s ease;
+}
+
+.bf-radio svg { width: 14px; height: 14px; transform: scale(0); transition: transform 0.4s var(--bf-spring); }
+
+.bf-choice[aria-checked="true"] {
+  border-color: var(--bf-ink);
+  background: var(--bf-ink);
+  color: #fff;
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.55);
+}
+
+.bf-choice[aria-checked="true"] .bf-choice-icon { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.bf-choice[aria-checked="true"] .bf-choice-sub { color: rgba(255, 255, 255, 0.64); }
+.bf-choice[aria-checked="true"] .bf-radio { border-color: #fff; background: #fff; }
+.bf-choice[aria-checked="true"] .bf-radio svg { transform: scale(1); }
+
+.bf-choice:active { transform: scale(0.97); }
+
+.bf-all {
+  grid-area: all;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 18px 0 15px;
+  /* Quieter than the three cards and unlike the hero's grey button: a hairline. */
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bf-ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease, transform 0.18s var(--bf-ease);
+}
+
+.bf-all-icon { width: 18px; height: 18px; }
+.bf-all-count { color: var(--bf-muted); font-variant-numeric: tabular-nums; transition: color 0.28s ease; }
+.bf-all[aria-checked="true"] { border-color: var(--bf-ink); background: var(--bf-ink); color: #fff; }
+.bf-all[aria-checked="true"] .bf-all-count { color: rgba(255, 255, 255, 0.6); }
+.bf-all:active { transform: scale(0.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .bf-choice:hover { border-color: rgba(0, 0, 0, 0.16); box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.35); }
+  .bf-choice[aria-checked="true"]:hover { border-color: var(--bf-ink); }
+  .bf-all:not([aria-checked="true"]):hover { border-color: rgba(0, 0, 0, 0.3); background: rgba(0, 0, 0, 0.03); }
+}
+
+@media (min-width: 768px) {
+  .bf-choose-grid {
+    grid-template-areas: "q all" "cards cards";
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 16px 24px;
+  }
+  .bf-q { align-self: center; }
+  .bf-all { justify-self: end; min-height: 44px; }
+  .bf-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .bf-choice {
+    grid-template-columns: 1fr 24px;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    min-height: 172px;
+    padding: 18px;
+    border-radius: 24px;
+  }
+  .bf-choice-icon { grid-area: 1 / 1; width: 52px; height: 52px; }
+  .bf-radio { grid-area: 1 / 2; }
+  .bf-choice-text { grid-area: 2 / 1 / 3 / -1; align-self: end; gap: 6px; }
+  .bf-choice-title { font-size: clamp(20px, 2.1vw, 26px); font-weight: 700; letter-spacing: -0.035em; }
+  .bf-choice-sub { font-size: 14px; }
+}
+
+@media (min-width: 1280px) {
+  .bf-choice { min-height: 196px; padding: 22px; }
+}
+
+/* ── The compact bar ───────────────────────────────────────────────── */
+
+.bf-bar {
+  position: fixed;
+  z-index: 60;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(calc(-100% - 16px));
+  transition: transform 0.45s var(--bf-ease), opacity 0.3s ease, visibility 0s linear 0.45s;
+  visibility: hidden;
+}
+
+.bf-bar[data-shown] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: transform 0.5s var(--bf-ease), opacity 0.25s ease, visibility 0s;
+}
+
+.bf-bar-in {
+  --idx: 0;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 420px;
+  padding: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 250, 245, 0.86);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.05);
+  pointer-events: auto;
+}
+
+/* Equal segments, so the black pill moves by its own width per step. */
+.bf-bar-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 4);
+  border-radius: 999px;
+  background: var(--bf-ink);
+  transform: translateX(calc(var(--idx) * 100%));
+  transition: transform 0.5s var(--bf-ease);
+}
+
+.bf-seg {
+  position: relative;
+  z-index: 1;
+  height: 44px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #44403c;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: color 0.3s ease, transform 0.18s var(--bf-ease);
+}
+
+.bf-seg[aria-checked="true"] { color: #fff; }
+.bf-seg:active { transform: scale(0.95); }
+.bf-root .bf-seg:focus-visible { outline-offset: -4px; }
+.bf-root .bf-seg[aria-checked="true"]:focus-visible { outline-color: #fff !important; }
+
+@media (min-width: 768px) {
+  .bf-bar { top: 14px; }
+  .bf-bar-in { max-width: 400px; }
+}
+
+/* ── Work ──────────────────────────────────────────────────────────── */
+
+.bf-work { padding-top: 48px; padding-bottom: 24px; scroll-margin-top: 72px; }
+@media (min-width: 768px) { .bf-work { padding-top: 96px; } }
+
+.bf-count-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 44px;
+  margin-top: 18px;
+}
+
+.bf-count { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+
+.bf-count-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  animation: bf-up 0.5s var(--bf-ease) backwards;
+}
+
+.bf-count-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--bf-tint);
+  color: var(--bf-tint-ink);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bf-count-icon svg { width: 18px; height: 18px; }
+
+.bf-reset {
+  min-height: 44px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--bf-muted);
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 4px;
+  animation: bf-fade 0.4s ease 0.2s backwards;
+}
+
+.bf-reset:hover { color: var(--bf-ink); }
+
+.bf-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* While the box is held at its old height, rows must not stretch to fill it. */
+  align-content: start;
+  align-items: start;
+  gap: 56px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-anchor: none;
+}
+
+/* While cards rearrange, the list's box is the window they move in: the
+   ones leaving collapse with it, the ones arriving are uncovered by it. */
+.bf-list.is-flipping { overflow: clip; }
+
+@media (min-width: 768px) {
+  .bf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 72px; margin-top: 40px; }
+}
+
+@media (min-width: 1280px) {
+  .bf-list { column-gap: 40px; row-gap: 96px; }
+}
+
+.bf-card { min-width: 0; }
+.bf-card[data-out] { display: none; }
+.bf-card-in { transition: transform 0.35s var(--bf-ease); }
+
+.bf-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: #ece5dc;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform 0.18s var(--bf-ease);
+}
+
+.bf-cover:active { transform: scale(0.98); }
+.bf-cover-img { object-fit: cover; object-position: top; transition: transform 0.7s var(--bf-ease); }
+
+.bf-layer, .bf-layer-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.bf-layer { z-index: 1; opacity: 0; pointer-events: none; }
+.bf-layer[data-ready="true"] { opacity: 1; }
+
+/* The tap hint: only where there is no hover. */
+.bf-peek {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  display: none;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #000;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.35);
+}
+
+@media (hover: none) { .bf-peek { display: grid; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .bf-card-in:hover { transform: translateY(-2px); }
+  .bf-card-in:hover .bf-cover-img { transform: scale(1.03); }
+}
+
+.bf-cap { padding-top: 16px; }
+
+.bf-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--bf-ink);
+}
+
+.bf-name {
+  margin: 0;
+  font-size: clamp(20px, 1.7vw, 26px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.bf-arrow {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  justify-items: end;
+}
+
+.bf-arrow svg { transition: translate 0.23s ease; }
+.bf-link:is(:hover, :focus-visible) .bf-arrow svg { translate: 2px -1px; }
+
+.bf-skills { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--bf-ink); }
+
+/* The skill that made the card match, in the choice's tint. The padding is a
+   spread shadow, so marking it never reflows the line. */
+.bf-skill {
+  border-radius: 0.3em;
+  transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bf-root:not([data-need="all"]) .bf-skill { color: var(--bf-muted); }
+
+.bf-root .bf-skill[data-hit] {
+  background: var(--bf-tint);
+  box-shadow: 0 0 0 0.26em var(--bf-tint);
+  color: var(--bf-tint-ink);
+  font-weight: 600;
+}
+
+.bf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--bf-muted);
+  font-size: 14px;
+}
+
+.bf-meta a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .bf-cover { border-radius: 16px; }
+  .bf-skills { font-size: 14px; }
+  .bf-meta { font-size: 13px; }
+}
+
+/* ── Tools ─────────────────────────────────────────────────────────── */
+
+.bf-tools { padding: 72px 0 8px; }
+@media (min-width: 768px) { .bf-tools { padding-top: 112px; } }
+
+.bf-tools-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+
+.bf-tools-for { margin: 0; font-size: 17px; font-weight: 500; color: #44403c; }
+
+.bf-chips {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 10px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bf-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.bf-chip[data-out] { display: none; }
+.bf-chip-icon { width: 1em; height: 1em; display: block; flex: none; }
+.bf-dot { width: 0.5em; height: 0.5em; margin: 0 0.18em 0 0.14em; border-radius: 50%; flex: none; }
+
+@media (min-width: 769px) {
+  .bf-chips { gap: 12px; margin-top: 40px; }
+  .bf-chip { padding: 16px 28px; border-radius: 18px; font-size: 2.25rem; }
+}
+
+/* ── Reviews ───────────────────────────────────────────────────────── */
+
+.bf-reviews { padding: 88px 0 0; }
+@media (min-width: 768px) { .bf-reviews { padding-top: 136px; } }
+
+.bf-reviews-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.bf-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--bf-ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.bf-rating:hover span:not(.bf-stars) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.bf-stars { display: inline-flex; gap: 2px; }
+.bf-stars svg { width: 16px; height: 16px; fill: currentColor; }
+
+.bf-reviews-grid {
+  display: grid;
+  align-items: start;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+@media (min-width: 1024px) {
+  .bf-reviews-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+}
+
+/* ── Contact ───────────────────────────────────────────────────────── */
+
+.bf-cta-title { display: grid; margin: 0; }
+
+.bf-cta-line {
+  grid-area: 1 / 1;
+  transition: opacity 0.45s ease, transform 0.6s var(--bf-ease);
+}
+
+.bf-cta-line:not([data-on]) { opacity: 0; transform: translateY(0.3em); pointer-events: none; }
+
+.bf-phrase { transition: color 0.4s ease; }
+.bf-cta:not([data-need="all"]) .bf-cta-copy { color: #a3a3a3; }
+.bf-cta:not([data-need="all"]) .bf-phrase[data-on] { color: #fff; }
+
+/* ── The bottom button (phones) ────────────────────────────────────── */
+
+.bf-dock {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(100% + 24px));
+  transition: transform 0.45s var(--bf-ease), opacity 0.3s ease, visibility 0s linear 0.45s;
+}
+
+.bf-dock[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: transform 0.5s var(--bf-ease), opacity 0.25s ease, visibility 0s;
+}
+
+.bf-dock[data-shown]:active { transform: translate(-50%, 0) scale(0.97); transition-duration: 0.15s; }
+
+@media (min-width: 768px) { .bf-dock { display: none; } }
+
+/* ── Reduced motion: instant changes, short fades only ─────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-root *, .bf-bar, .bf-dock { transition-duration: 0.01s !important; }
+  .bf-bar, .bf-dock, .bf-bar[data-shown], .bf-dock[data-shown] { transition: opacity 0.2s ease, visibility 0s !important; }
+  .bf-bar { transform: none; }
+  .bf-dock { transform: translate(-50%, 0); }
+  .bf-cta-line { transition: opacity 0.25s ease !important; transform: none !important; }
+  .bf-count-in { animation: bf-fade 0.25s ease backwards; }
+  .bf-card-in:hover, .bf-card-in:hover .bf-cover-img { transform: none; }
+}

@@ -1,0 +1,750 @@
+/* Concept J — Showreel. Every class is prefixed `sr-`; the live hero reuses
+   the global `.intro-*` rules so it matches the home page exactly.
+
+   Two layouts share one DOM, switched by the same media queries motion.js
+   uses:
+     cinema   (min-width: 768px) and (min-height: 560px) and landscape, with
+              motion: the reel pins and plays full screen.
+     pinned   (min-width: 768px) and (min-height: 560px), with motion: the
+              reviews pin, one quote at a time.
+   Everything else (phones, portrait tablets, reduced motion) gets lists. */
+
+.sr-page {
+  position: relative;
+  overflow-x: clip;
+}
+
+.sr-root {
+  --sr-pad: 20px;
+  --sr-cmax: 100vw;
+  --sr-ink: #0a0a0a;
+  --sr-muted: #686662;
+  --sr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--sr-ink);
+}
+
+/* `.site-container`, as numbers, for boxes that cannot use the class. */
+@media (min-width: 640px) { .sr-root { --sr-pad: 24px; --sr-cmax: 640px; } }
+@media (min-width: 768px) { .sr-root { --sr-cmax: 768px; } }
+@media (min-width: 1024px) { .sr-root { --sr-cmax: 1024px; } }
+@media (min-width: 1280px) { .sr-root { --sr-cmax: 1280px; } }
+@media (min-width: 1536px) { .sr-root { --sr-cmax: 1536px; } }
+
+/* The site turns outlines off everywhere, so focus is drawn with a ring. */
+.sr-root :is(a, button):focus-visible {
+  box-shadow: 0 0 0 2px #fffaf5, 0 0 0 4px var(--sr-ink);
+  border-radius: 99px;
+}
+
+.sr-root :is(.sr-slide, .sr-cta) :is(a, button):focus-visible {
+  box-shadow: 0 0 0 2px var(--sr-ink), 0 0 0 4px #fff;
+}
+
+/* ------------------------------------------------------------------ hero */
+
+.sr-hero .intro-badge { transition: none; }
+.sr-hero-avatar { will-change: transform; }
+
+/* Word masks: room below the baseline so descenders are not clipped, given
+   back with a negative margin so the line box does not change. */
+.sr-hw,
+.sr-hw-mask { display: inline-block; }
+
+.sr-hw-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* Hidden only until the entrance starts (it sets them visible), and only
+   when the entrance will run. visibility keeps every box in place. */
+@media (prefers-reduced-motion: no-preference) {
+  .sr-pre { visibility: hidden; }
+}
+
+/* -------------------------------------------------------- section titles */
+
+.sr-eyebrow {
+  font-size: 10px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #737373;
+}
+
+.sr-h2 {
+  margin-top: 16px;
+  font-size: clamp(48px, 7.6vw, 112px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: var(--title-tracking);
+}
+
+.sr-tl-mask,
+.sr-cl-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* ------------------------------------------------------- reel: the list */
+
+.sr-reel {
+  position: relative;
+  padding-top: clamp(48px, 7vw, 96px);
+}
+
+.sr-reel-head { position: relative; z-index: 0; }
+
+.sr-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--sr-cmax);
+  margin: clamp(32px, 4vw, 56px) auto 0;
+  padding-inline: var(--sr-pad);
+}
+
+.sr-hud,
+.sr-shade { display: none; }
+
+.sr-track {
+  display: grid;
+  gap: clamp(64px, 8vw, 112px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sr-slide { position: relative; min-width: 0; }
+
+.sr-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  background: var(--sr-tone);
+  isolation: isolate;
+}
+
+.sr-media-in {
+  position: absolute;
+  inset: 0;
+}
+
+.sr-img { object-fit: cover; }
+
+.sr-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s var(--sr-ease);
+}
+
+/* The cover shows until the recording has a frame, then it fades over. */
+.sr-video[data-ready="true"] { opacity: 1; }
+
+.sr-caption { padding-top: 22px; }
+
+.sr-label {
+  font-size: 10px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #737373;
+}
+
+.sr-name {
+  margin-top: 10px;
+  /* The mask the name rises from on wide screens. */
+  overflow: clip;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  font-size: clamp(32px, 8.4vw, 56px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: var(--title-tracking);
+}
+
+.sr-name-in { display: block; }
+
+.sr-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.sr-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.sr-credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--sr-muted);
+}
+
+.sr-credit a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 180ms ease;
+}
+
+.sr-credit a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+
+.sr-root .sr-visit {
+  padding: 13px 20px;
+  font-size: 14px;
+  gap: 8px;
+}
+
+.sr-visit-arrow {
+  width: auto;
+  height: 0.85em;
+  transition: translate 230ms var(--sr-ease);
+}
+
+.sr-visit:is(:hover, :focus-visible) .sr-visit-arrow { translate: 2px -1px; }
+
+@media (hover: hover) {
+  .sr-media .sr-img,
+  .sr-media .sr-video { transition: scale 0.7s var(--sr-ease), opacity 0.6s var(--sr-ease); }
+  .sr-slide:has(.sr-visit:hover) .sr-media :is(.sr-img, .sr-video) { scale: 1.025; }
+}
+
+@media (min-width: 768px) {
+  .sr-media { border-radius: 20px; }
+  .sr-meta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+
+/* ------------------------------------------------------- reel: cinema */
+
+@media (min-width: 768px) and (min-height: 560px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .sr-reel {
+    /* The opening 16:9 frame: as wide as the content column, no taller than
+       the screen allows with a margin, centred on the pinned stage. */
+    --sr-m: clamp(48px, 8vh, 110px);
+    --sr-cw: calc(min(100vw, var(--sr-cmax)) - 2 * var(--sr-pad));
+    --sr-fh: min(var(--sr-cw) * 0.5625, 100vh - 2 * var(--sr-m));
+    --sr-fw: calc(var(--sr-fh) * 16 / 9);
+    --sr-ft: calc((100vh - var(--sr-fh)) / 2);
+    --sr-gap: 136px;
+    --sr-hud-b: clamp(28px, 4.6vh, 44px);
+  }
+
+  /* The heading sits --sr-gap above the frame. On tall screens that means
+     tucking the stage up under it; elsewhere a small margin keeps the
+     heading's descenders out of the pinned stage. */
+  .sr-reel-head { margin-bottom: min(32px, var(--sr-gap) - var(--sr-ft)); }
+
+  .sr-stage {
+    max-width: none;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: clip;
+  }
+
+  .sr-track {
+    display: flex;
+    gap: 0;
+    width: calc(100% * var(--sr-n));
+    height: 100%;
+    will-change: transform;
+  }
+
+  .sr-slide {
+    flex: 0 0 calc(100% / var(--sr-n));
+    height: 100%;
+    overflow: clip;
+  }
+
+  .sr-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  /* The opening shot: the picture box itself is the 16:9 frame at first
+     and grows to the full screen, so the whole recording is in view at
+     every size (a fixed full-screen picture behind a mask would crop it). */
+  .sr-slide:first-child .sr-media { background: none; }
+
+  .sr-slide:first-child .sr-media-in {
+    --sr-q: calc(1 - var(--sr-p, 0));
+    inset: auto;
+    top: calc(var(--sr-ft) * var(--sr-q));
+    left: calc((100% - var(--sr-fw)) / 2 * var(--sr-q));
+    width: calc(100% - (100% - var(--sr-fw)) * var(--sr-q));
+    height: calc(100% - (100% - var(--sr-fh)) * var(--sr-q));
+    overflow: hidden;
+    border-radius: calc(32px * var(--sr-q));
+    background: var(--sr-tone);
+  }
+
+  .sr-shade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgb(6 6 6 / 0.92) 0%,
+      rgb(6 6 6 / 0.74) 26%,
+      rgb(6 6 6 / 0.34) 50%,
+      rgb(6 6 6 / 0) 72%
+    );
+  }
+
+  .sr-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--sr-hud-b) + clamp(40px, 6.4vh, 64px));
+    width: 100%;
+    max-width: var(--sr-cmax);
+    margin-inline: auto;
+    padding: 0 var(--sr-pad);
+    color: #fff;
+  }
+
+  .sr-label {
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.72);
+  }
+
+  .sr-name {
+    margin-top: 14px;
+    font-size: clamp(56px, 9vw, 160px);
+    line-height: 0.92;
+    text-wrap: balance;
+  }
+
+  .sr-meta { margin-top: clamp(20px, 3.2vh, 32px); }
+
+  .sr-facts {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 28px;
+    font-size: 15px;
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  .sr-credit {
+    font-size: 15px;
+    color: rgb(255 255 255 / 0.6);
+  }
+
+  .sr-root .sr-visit {
+    flex: none;
+    background: #fff;
+    color: var(--sr-ink);
+  }
+
+  .sr-root .sr-visit:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.86); }
+
+  /* The opening shot carries no caption until it fills the screen. */
+  .sr-slide:first-child .sr-caption,
+  .sr-slide:first-child .sr-shade,
+  .sr-hud { opacity: 0; }
+
+  .sr-hud {
+    display: flex;
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: var(--sr-hud-b);
+    width: 100%;
+    max-width: var(--sr-cmax);
+    margin-inline: auto;
+    padding-inline: var(--sr-pad);
+    align-items: center;
+    gap: 24px;
+    color: #fff;
+    pointer-events: none;
+  }
+
+  .sr-progress {
+    flex: 1;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.22);
+  }
+
+  .sr-progress-fill {
+    display: block;
+    height: 100%;
+    background: #fff;
+    transform-origin: 0 50%;
+  }
+
+  @media (hover: hover) {
+    .sr-slide:has(.sr-visit:hover) .sr-media :is(.sr-img, .sr-video) { scale: 1.02; }
+  }
+}
+
+/* A counter whose current number rolls past on a strip. */
+.sr-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.sr-count-window {
+  display: block;
+  height: 1.2em;
+  overflow: clip;
+}
+
+.sr-count-strip {
+  display: flex;
+  flex-direction: column;
+}
+
+.sr-count-strip > span { height: 1.2em; }
+
+/* ----------------------------------------------------------------- stack */
+
+.sr-stack {
+  display: grid;
+  gap: 12px;
+  padding-block: clamp(88px, 10vw, 152px) clamp(24px, 4vw, 56px);
+  overflow: clip;
+}
+
+.sr-row {
+  overflow: clip;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.sr-row-in {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+  will-change: transform;
+}
+
+.sr-chips {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sr-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 16px 28px;
+  border-radius: 18px;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.sr-chip span { padding-bottom: 2px; }
+
+.sr-chip-icon {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
+@media (max-width: 768px) {
+  .sr-stack { gap: 10px; }
+  .sr-chip {
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 1.25rem;
+  }
+}
+
+/* Without motion the second row starts further in, so the rows still differ. */
+@media (prefers-reduced-motion: reduce) {
+  .sr-row + .sr-row .sr-row-in { translate: -18% 0; }
+}
+
+/* --------------------------------------------------------------- reviews */
+
+.sr-reviews { padding-top: clamp(72px, 9vw, 136px); }
+
+.sr-reviews-head { position: relative; z-index: 0; }
+
+.sr-rstage {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.sr-quotes {
+  display: grid;
+  gap: clamp(56px, 7vw, 96px);
+  list-style: none;
+}
+
+.sr-figure { margin: 0; }
+
+.sr-qindex {
+  margin-bottom: 16px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: #737373;
+}
+
+.sr-qtext { margin: 0; }
+
+.sr-qtext p {
+  position: relative;
+  max-width: 21em;
+  font-size: clamp(28px, 3.9vw, 56px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+
+/* The opening mark hangs in the margin so the words line up. */
+.sr-qmark {
+  position: absolute;
+  left: 0;
+  translate: -100% 0;
+}
+
+.sr-qsource { margin-top: clamp(20px, 3vh, 32px); }
+
+.sr-qsource a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sr-ink);
+  opacity: 0.7;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.sr-qsource a:is(:hover, :focus-visible) { opacity: 1; }
+.sr-qsource a[href*="upwork.com"]:is(:hover, :focus-visible) { color: #3c8a2a; }
+
+.sr-rhud { display: none; }
+
+@media (min-width: 768px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .sr-reviews { --sr-rgap: clamp(56px, 7vw, 104px); }
+
+  .sr-reviews-head {
+    margin-bottom: calc(-1 * max(0px, (100vh - var(--sr-qh, 100vh)) / 2 - var(--sr-rgap)));
+  }
+
+  .sr-rstage {
+    display: grid;
+    align-content: center;
+    height: 100vh;
+    margin-top: 0;
+  }
+
+  .sr-quotes {
+    gap: 0;
+    width: 100%;
+  }
+
+  .sr-quote {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+
+  .sr-qindex { display: none; }
+
+  .sr-rhud {
+    display: flex;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(28px, 4.6vh, 44px);
+    align-items: center;
+    gap: 24px;
+  }
+
+  .sr-bars {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sr-bar {
+    display: block;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgb(10 10 10 / 0.12);
+  }
+
+  .sr-bar-fill {
+    display: block;
+    height: 100%;
+    background: var(--sr-ink);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+}
+
+/* A portrait tablet has height to spare: the quote can be as big as the
+   stage, not as the width. */
+@media (min-width: 768px) and (min-height: 560px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .sr-qtext p { font-size: clamp(36px, 5.6vw, 64px); }
+}
+
+/* --------------------------------------------------------------- contact */
+
+.sr-cta {
+  --sr-r: 32px;
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(64px, 7vw, 112px);
+  color: #fff;
+}
+
+/* The live card, then the full width: clipped in from the container edges
+   while `--sr-g` is 0, opened to the screen edges at 1. */
+.sr-cta-bg {
+  --sr-q: calc(1 - var(--sr-g, 0));
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #0a0a0a;
+  clip-path: inset(
+    0 calc(((100% - min(100%, var(--sr-cmax))) / 2 + var(--sr-pad)) * var(--sr-q))
+    round calc(var(--sr-r) * var(--sr-q))
+  );
+}
+
+.sr-cta-in {
+  display: grid;
+  gap: 48px;
+  width: 100%;
+  max-width: var(--sr-cmax);
+  margin-inline: auto;
+  padding: clamp(56px, 9vw, 120px) calc(var(--sr-pad) + clamp(28px, 6.25vw, 80px));
+}
+
+.sr-cta-title {
+  font-size: clamp(40px, 6vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: var(--title-tracking);
+  text-wrap: balance;
+  color: #fff;
+}
+
+.sr-cta-desc {
+  max-width: 36rem;
+  margin-top: 28px;
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.6;
+  color: #d4d4d4;
+  text-wrap: pretty;
+}
+
+.sr-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+/* The live banner asks for 24px sides (px-6); `.button` overrides it there. */
+.sr-cta-actions .button { padding-inline: 24px; }
+
+.sr-magnet { display: inline-flex; }
+
+.sr-cta-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  background: #171717;
+}
+
+.sr-cta-photo-in {
+  position: absolute;
+  inset: 0;
+}
+
+.sr-cta-photo-in::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 50%);
+}
+
+.sr-cta-img {
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (min-width: 640px) {
+  .sr-cta-photo { aspect-ratio: 16 / 10; }
+}
+
+@media (min-width: 768px) {
+  .sr-cta { --sr-r: 40px; }
+  .sr-cta-photo { border-radius: 24px; }
+}
+
+@media (min-width: 1024px) {
+  .sr-cta-in {
+    /* Below 1280 the copy column takes more room and the card a little
+       less padding, so the three buttons stay on one line. */
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    padding-inline: calc(var(--sr-pad) + 48px);
+    gap: clamp(48px, 6vw, 96px);
+    align-items: center;
+    min-height: 100vh;
+  }
+  .sr-cta-photo { aspect-ratio: 4 / 5; }
+}
+
+@media (min-width: 1280px) {
+  /* Wide enough for the heading on two lines and the three buttons on one. */
+  .sr-cta-in {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    padding-inline: calc(var(--sr-pad) + clamp(28px, 6.25vw, 80px));
+  }
+  .sr-cta-title { font-size: clamp(40px, 5vw, 80px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-root *,
+  .sr-root *::before,
+  .sr-root *::after { transition-duration: 0ms !important; }
+}
